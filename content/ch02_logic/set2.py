@@ -136,7 +136,7 @@ $$p \to (q \to r) \equiv \sim p \vee (\sim q \vee r) \equiv (\sim p \vee \sim q)
     dict(
         level=2,
         topic=r"การอ้างเหตุผล",
-        q=r"""การอ้างเหตุผลในข้อใด<b>สมเหตุสมผล</b>""",
+        q=r"""พิจารณาการอ้างเหตุผลที่มีเหตุสามข้อต่อไปนี้ ข้อใด<b>สมเหตุสมผล</b>""",
         choices=[
             r"เหตุ: $p \to q$, $q \to r$, $\sim r$ ผล: $\sim p$",
             r"เหตุ: $p \to q$, $q \to r$, $r$ ผล: $p$",
@@ -283,7 +283,7 @@ $$\sim \forall x\,\exists y\,[x + y \gt 0] \equiv \exists x\,\sim\exists y\,[x +
     dict(
         level=3,
         topic=r"ค่าความจริงของประโยคที่มีตัวบ่งปริมาณ",
-        q=r"""กำหนดเอกภพสัมพัทธ์เป็นเซตของจำนวนจริง ข้อใดมีค่าความจริงเป็น<b>จริง</b>""",
+        q=r"""เมื่อเอกภพสัมพัทธ์คือ $\mathbb{R}$ ประโยคในข้อใดมีค่าความจริงเป็น<b>จริง</b>""",
         choices=[
             r"$\exists x\,[x^2 - 3x + 2 = 0 \wedge x \gt 1]$",
             r"$\forall x\,[x^2 - 3x + 2 = 0 \to x \gt 1]$",
@@ -320,7 +320,7 @@ $$\sim \forall x\,\exists y\,[x + y \gt 0] \equiv \exists x\,\sim\exists y\,[x +
     dict(
         level=3,
         topic=r"สัจนิรันดร์สามตัวแปร",
-        q=r"""ข้อใดเป็น<b>สัจนิรันดร์</b>""",
+        q=r"""รูปแบบประพจน์สามตัวแปรในข้อใดเป็น<b>สัจนิรันดร์</b>""",
         choices=[
             r"$(p \to q) \to (p \to r)$",
             r"$(p \to q) \to (q \to p)$",
