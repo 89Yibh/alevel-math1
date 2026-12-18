@@ -361,7 +361,7 @@ $$\frac{25\cdot 5}{5} = 25$$
     dict(
         level=3,
         topic=r"กำลังของ cis",
-        q=r"""จงหาจำนวนเต็มบวก $n$ ที่ $1 \le n \le 100$ ทั้งหมดที่ทำให้ $\left(\dfrac{1 + i}{\sqrt2}\right)^{n} = 1$""",
+        q=r"""จงหาจำนวนของจำนวนเต็มบวก $n$ ที่ $1 \le n \le 100$ ซึ่งทำให้ $\left(\dfrac{1 + i}{\sqrt2}\right)^{n} = 1$""",
         answer=12,
         sol=r"""$\dfrac{1 + i}{\sqrt2} = \text{cis}\,45^\circ$ จึงได้ $\left(\dfrac{1 + i}{\sqrt2}\right)^{n} = \text{cis}(45^\circ n)$
 เท่ากับ $1$ เมื่อ $45^\circ n$ เป็นพหุคูณของ $360^\circ$ คือ $8 \mid n$
