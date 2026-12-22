@@ -71,7 +71,7 @@ h2.strand{font-size:15px;color:var(--muted);font-weight:600;margin:26px 0 10px;l
 .stars{color:var(--warn);letter-spacing:1px;font-size:13px}
 
 /* toolbar */
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;position:sticky;top:96px;z-index:10;
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px;position:sticky;top:var(--top,130px);z-index:10;
   background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 12px;cursor:pointer;font-size:14.5px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
@@ -133,6 +133,31 @@ th{background:var(--chip);font-weight:600}
 .empty{color:var(--muted);padding:30px 0;text-align:center}
 @media (max-width:560px){
   body{font-size:16px}
-  .bar{top:92px}
   .sub{display:none}
 }
+
+/* วิชา */
+.subjects{display:flex;max-width:860px;margin:0 auto;padding:4px 16px 0;gap:4px}
+.subj{flex:1;text-align:center;padding:6px 4px 7px;font-weight:600;font-size:15px;text-decoration:none;color:var(--muted);border-bottom:3px solid var(--line);white-space:nowrap}
+.subj.on{color:var(--accent);border-color:var(--accent)}
+
+/* รูปประกอบ */
+svg.fig{display:block;max-width:100%;height:auto;margin:10px 0;color:var(--ink);font-family:inherit}
+.figrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.choice svg.fig{margin:2px 0}
+
+/* เลือกตอบเชิงซ้อน */
+.tf{display:grid;gap:8px;margin-top:10px}
+.tfrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.tft{flex:1;min-width:0;overflow-x:auto}
+.tft .para{display:inline}
+.tfbs{display:flex;gap:6px;flex:none}
+.tfb{border:1px solid var(--line);background:transparent;border-radius:9px;padding:6px 12px;min-height:40px;cursor:pointer;font-size:14.5px}
+.tfb.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tfb.correct{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:600}
+.tfb.incorrect{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.tfb[disabled]{cursor:default}
+.tf + .verdict{margin-top:8px;font-size:14.5px}
+.q{scroll-margin-top:calc(var(--top,130px) + 70px)}
+@media (max-width:560px){.tfrow{flex-direction:column;align-items:stretch}.tfbs .tfb{flex:1}}
+#resultBox{scroll-margin-top:calc(var(--top,130px) + 80px)}

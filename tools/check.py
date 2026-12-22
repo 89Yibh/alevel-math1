@@ -10,9 +10,10 @@ import json, os, re, subprocess, sys, runpy, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from chapters import CHAPTERS, SET_LEVELS
+from chapters import CHAPTERS, SUBJECT_OF, set_levels
 
 ALLOWED_TAGS = {"table", "thead", "tbody", "tr", "td", "th", "b", "i", "u", "br", "sup", "sub", "div", "span", "small"}
+SVG_TAGS = {"svg", "line", "polygon", "polyline", "circle", "path", "text", "rect", "ellipse", "g"}
 
 
 def split_math(s):
@@ -53,6 +54,17 @@ def last_answer_in_sol(sol, is_mc):
         return None
 
 
+def split_svg(s):
+    """แยก <svg>...</svg> ออกจากข้อความ คืน (ข้อความที่ไม่มีรูป, list รูป)"""
+    figs = re.findall(r"<svg\b.*?</svg>", s, flags=re.S)
+    return re.sub(r"<svg\b.*?</svg>", "", s, flags=re.S), figs
+
+
+def last_tf(sol):
+    m = re.findall(r"ตอบ\s*((?:ไม่ใช่|ใช่)\s*,\s*(?:ไม่ใช่|ใช่)\s*,\s*(?:ไม่ใช่|ใช่))", sol)
+    return [x.strip() == "ใช่" for x in m[-1].split(",")] if m else None
+
+
 def check_file(path, katex_items, errors, warnings, texts):
     rel = os.path.relpath(path, ROOT)
     try:
@@ -69,7 +81,9 @@ def check_file(path, katex_items, errors, warnings, texts):
         errors.append(f"{rel}: ไม่มี QUESTIONS"); return
     if len(qs) != 30:
         errors.append(f"{rel}: มี {len(qs)} ข้อ (ต้องมี 30)")
-    lo, hi = SET_LEVELS.get(setno, (1, 5))
+    cid = os.path.basename(os.path.dirname(path))
+    bio = SUBJECT_OF.get(cid) == "bio"
+    lo, hi = set_levels(cid, setno)
     prev = {"mc": 0, "num": 0}
     mc_answers = []
     for idx, q in enumerate(qs, 1):
@@ -79,7 +93,7 @@ def check_file(path, katex_items, errors, warnings, texts):
         for k in ("level", "topic", "q", "answer", "sol"):
             if k not in q:
                 errors.append(f"{tag}: ขาด key '{k}'")
-        unknown = set(q) - {"level", "topic", "q", "choices", "answer", "sol"}
+        unknown = set(q) - {"level", "topic", "q", "choices", "stmts", "answer", "sol"}
         if unknown:
             errors.append(f"{tag}: key แปลก {unknown}")
         is_mc = idx <= 25
@@ -104,6 +118,14 @@ def check_file(path, katex_items, errors, warnings, texts):
                 errors.append(f"{tag}: answer ต้องเป็น int 1-5")
             else:
                 mc_answers.append(ans)
+        elif bio:
+            stm = q.get("stmts")
+            if "choices" in q or not (isinstance(stm, list) and len(stm) == 3):
+                errors.append(f"{tag}: ชีววิทยาข้อ 26-30 ต้องมี stmts 3 ข้อความ และไม่มี choices")
+            if not (isinstance(ans, list) and len(ans) == 3 and all(isinstance(a, bool) for a in ans)):
+                errors.append(f"{tag}: answer ต้องเป็น list bool 3 ค่า เช่น [True, False, True]")
+            elif last_tf(q.get("sol", "")) != ans:
+                errors.append(f"{tag}: ท้ายเฉลยต้องเป็น 'ตอบ ใช่, ไม่ใช่, ใช่' ให้ตรงกับ answer={ans}")
         else:
             if "choices" in q:
                 errors.append(f"{tag}: ข้อ 26-30 เป็นแบบเติมคำตอบ ห้ามมี choices")
@@ -118,14 +140,24 @@ def check_file(path, katex_items, errors, warnings, texts):
         if len(sol) < 150:
             warnings.append(f"{tag}: เฉลยสั้น ({len(sol)} ตัวอักษร) ควรละเอียดกว่านี้")
         got = last_answer_in_sol(sol, is_mc)
-        if got is None:
+        if bio and not is_mc:
+            pass
+        elif got is None:
             errors.append(f"{tag}: ท้ายเฉลยต้องมี " + ("'ตอบ ข้อ N'" if is_mc else "'ตอบ <ตัวเลข>'"))
         elif ans is not None and isinstance(ans, (int, float)) and abs(got - ans) > 1e-6:
             errors.append(f"{tag}: เฉลยเขียนว่าตอบ {got} แต่ answer={ans}")
         # math + html checks
-        fields = [("q", q.get("q", ""))] + [(f"c{i+1}", c) for i, c in enumerate(q.get("choices") or [])] + [("sol", sol)]
+        fields = [("q", q.get("q", ""))] + [(f"c{i+1}", c) for i, c in enumerate(q.get("choices") or [])] + [(f"st{i+1}", c) for i, c in enumerate(q.get("stmts") or [])] + [("sol", sol)]
         for fname, text in fields:
-            text = str(text)
+            text, figs = split_svg(str(text))
+            for fg in figs:
+                if "\n" in fg or "$" in fg:
+                    errors.append(f"{tag}.{fname}: SVG ต้องอยู่บรรทัดเดียวและไม่มี $")
+                if 'aria-label="' not in fg:
+                    errors.append(f"{tag}.{fname}: SVG ต้องมีคำบรรยาย (alt)")
+                bad = {t for t in re.findall(r"<\s*([a-zA-Z]+)", fg)} - SVG_TAGS
+                if bad:
+                    errors.append(f"{tag}.{fname}: แท็กใน SVG ไม่อนุญาต {bad}")
             try:
                 parts = split_math(text)
             except ValueError as e:
@@ -138,10 +170,11 @@ def check_file(path, katex_items, errors, warnings, texts):
                     if re.search(r"<(?![/a-zA-Z])", seg) or re.search(r"(?<![a-zA-Z\"'/ 0-9])>", seg.replace("->", "")):
                         pass
                 else:
-                    if "<" in seg or ">" in seg:
+                    chk = re.sub(r"<=>>?|<<=>|<-->|<->|->|<-", "", seg) if "\\ce{" in seg else seg
+                    if "<" in chk or ">" in chk:
                         errors.append(f"{tag}.{fname}: ในคณิตห้ามใช้ < > ให้ใช้ \\lt \\gt \\le \\ge")
                     katex_items.append([f"{tag}.{fname}", seg, kindp == "display"])
-        texts.append((tag, re.sub(r"\s+", "", str(q.get("q", "")))))
+        texts.append((tag, re.sub(r"\s+", "", str(q.get("q", "")) + ("".join(map(str, q.get("choices") or q.get("stmts") or [])) if SUBJECT_OF.get(cid) != "math1" else ""))))
     if len(mc_answers) == 25:
         cnt = [mc_answers.count(k) for k in range(1, 6)]
         if max(cnt) > 8 or min(cnt) < 2:
@@ -150,7 +183,7 @@ def check_file(path, katex_items, errors, warnings, texts):
 
 def main(args):
     if not args:
-        targets = sorted(glob.glob(os.path.join(ROOT, "content", "ch*", "set*.py")))
+        targets = sorted(glob.glob(os.path.join(ROOT, "content", "*", "set*.py")))
     else:
         targets = []
         for a in args:

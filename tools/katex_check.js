@@ -1,5 +1,6 @@
 // อ่าน JSON [[id, latex, display], ...] จาก stdin แล้วลอง render ด้วย KaTeX
 const katex = require('katex');
+require('katex/contrib/mhchem');
 let buf = '';
 process.stdin.on('data', d => buf += d);
 process.stdin.on('end', () => {
