@@ -15,7 +15,7 @@ def cell(l, r, ls, rs, alt):
     f.poly([(112, 150), (112, 78), (218, 78), (218, 150)], closed=False, width=7, color="muted")
     f.text(165, 68, "สะพานเกลือ", 12)
     f.line(72, 70, 72, 30).line(72, 30, 150, 30).circle(165, 30, 15).text(165, 35, "V", 14).line(180, 30, 258, 30).line(258, 30, 258, 70)
-    f.text(56, 88, l, 14, "end", bold=True).text(274, 88, r, 14, "start", bold=True)
+    f.text(58, 80, l, 14, "end", bold=True).text(272, 80, r, 14, "start", bold=True)
     f.text(90, 215, ls, 13).text(240, 215, rs, 13)
     return f.svg()
 
