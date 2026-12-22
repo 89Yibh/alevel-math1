@@ -333,7 +333,7 @@ $$\overrightarrow{OP} = \begin{bmatrix}1\\1\\1\end{bmatrix} - \dfrac59\begin{bma
         level=5,
         topic=r"ปริมาตรทรงสี่หน้าปรกติ",
         q=r"""ให้ $\vec a, \vec b, \vec c$ มีขนาด 2 หน่วยเท่ากัน และทำมุมกัน $60^\circ$ ทุกคู่ ปริมาตรของทรงสี่หน้าที่มีสันประชิดเป็น $\vec a, \vec b, \vec c$ (วางหางที่จุดเดียวกัน) เท่ากับข้อใด""",
-        choices=[r"$\dfrac{2\sqrt2}{3}$", r"$4\sqrt2$", r"$\dfrac{4}{3}$", r"$\dfrac{\sqrt2}{3}$", r"$\dfrac{8}{6}$"],
+        choices=[r"$\dfrac{2\sqrt2}{3}$", r"$4\sqrt2$", r"$\dfrac{4}{3}$", r"$\dfrac{\sqrt2}{3}$", r"$\dfrac{8}{3}$"],
         answer=1,
         sol=r"""$|\vec a - \vec b|^2 = 4 - 2(2)(2)\cos 60^\circ + 4 = 4$ จึงระยะระหว่างปลายเวกเตอร์ทุกคู่ยาว 2 เช่นกัน
 ทรงสี่หน้านี้มีขอบทั้งหกยาว 2 เป็น<b>ทรงสี่หน้าปรกติ</b> ปริมาตร $= \dfrac{s^3\sqrt2}{12} = \dfrac{8\sqrt2}{12} = \dfrac{2\sqrt2}{3}$

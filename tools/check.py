@@ -5,8 +5,9 @@
       python3 tools/check.py content/ch01_sets           (ทั้งบท + ตรวจข้อซ้ำข้ามชุด)
       python3 tools/check.py                             (ทุกบท)
 """
-import json, os, re, subprocess, sys, runpy, glob
+import json, warnings, os, re, subprocess, sys, runpy, glob
 
+warnings.filterwarnings("ignore", category=SyntaxWarning)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -65,6 +66,22 @@ def last_tf(sol):
     return [x.strip() == "ใช่" for x in m[-1].split(",")] if m else None
 
 
+def num_value(c):
+    """ค่าตัวเลขของตัวเลือกแบบง่าย (เศษส่วน ราก π ทศนิยม) หรือ None"""
+    import math
+    m = re.fullmatch(r"\s*\$([^$]+)\$\s*", str(c))
+    t = (m[1] if m else str(c)).replace("{,}", "").replace("\\,", "").replace("\\tfrac", "\\frac").replace("\\dfrac", "\\frac").replace(" ", "").replace(",", "")
+    for _ in range(4):
+        t = re.sub(r"\\sqrt\[3\]\{([^{}]*)\}", r"*((\1)~(1/3))", t); t = re.sub(r"\\sqrt\{([^{}]*)\}", r"*((\1)~0.5)", t); t = re.sub(r"\\sqrt(\d)", r"*(\1~0.5)", t)
+        t = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"*((\1)/(\2))", t); t = re.sub(r"\\frac(\d)(\d)", r"*(\1/\2)", t)
+    t = t.replace("\\pi", "*(pi)").replace("\\times", "*").replace("\\cdot", "*"); t = re.sub(r"\^\{(-?\d+)\}", r"~(\1)", t); t = re.sub(r"\^(\d)", r"~\1", t)
+    t = re.sub(r"(^|[(+\-*/])\*", r"\1", t); t = re.sub(r"\)(?=[\d(])", ")*", t)
+    t = t.replace("~", "**")
+    if not re.fullmatch(r"[\d.()+\-*/pi]+", t): return None
+    try: return float(eval(t, {"__builtins__": {}, "pi": math.pi}))
+    except Exception: return None
+
+
 def check_file(path, katex_items, errors, warnings, texts):
     rel = os.path.relpath(path, ROOT)
     try:
@@ -114,6 +131,12 @@ def check_file(path, katex_items, errors, warnings, texts):
                 norm = [re.sub(r"\s+", "", str(c)) for c in ch]
                 if len(set(norm)) != 5:
                     errors.append(f"{tag}: ตัวเลือกซ้ำกัน")
+                vals = [num_value(c) for c in ch]
+                for a in range(5):
+                    for b in range(a):
+                        sig = all(re.fullmatch(r"\$?[\d.]+(\\s*\\?\\?times\s*\d+)?.*\$?", str(c)) and "frac" not in c and "sqrt" not in c for c in (ch[a], ch[b]))  # เลขนัยสำคัญ/มิติเมทริกซ์
+                        if not sig and vals[a] is not None and vals[b] is not None and abs(vals[a] - vals[b]) <= 1e-9 * max(1e-30, abs(vals[a])):
+                            errors.append(f"{tag}: ตัวเลือก {b+1} กับ {a+1} มีค่าเท่ากัน ({ch[b]} = {ch[a]})")
             if not (isinstance(ans, int) and 1 <= ans <= 5):
                 errors.append(f"{tag}: answer ต้องเป็น int 1-5")
             else:

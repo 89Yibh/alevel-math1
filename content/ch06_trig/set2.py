@@ -18,26 +18,26 @@ $$\cos 105^\circ = \frac12\cdot\frac{\sqrt2}{2} - \frac{\sqrt3}{2}\cdot\frac{\sq
         level=2,
         topic=r"หาค่าฟังก์ชันจากค่าที่กำหนด",
         q=r"""ถ้า $\tan\theta = -2$ และ $\dfrac{3\pi}{2} \lt \theta \lt 2\pi$ แล้ว $\sin\theta$ เท่ากับข้อใด""",
-        choices=[r"$-\frac{2\sqrt5}{5}$", r"$\frac{2\sqrt5}{5}$", r"$-\frac{\sqrt5}{5}$", r"$\frac{\sqrt5}{5}$", r"$-\frac{2\sqrt3}{3}$"],
-        answer=1,
+        choices=[r"$\frac{2\sqrt5}{5}$", r"$-\frac{2\sqrt3}{3}$", r"$-\frac{2\sqrt5}{5}$", r"$\frac{\sqrt5}{5}$", r"$-\frac{\sqrt5}{5}$"],
+        answer=3,
         sol=r"""$\theta$ อยู่ในจตุภาคที่ 4: $\sin\theta \lt 0$, $\cos\theta \gt 0$
 จาก $1 + \tan^{2}\theta = \sec^{2}\theta$: $\sec^{2}\theta = 1 + 4 = 5 \Rightarrow \cos\theta = \dfrac{1}{\sqrt5}$ (เลือกบวก)
 $$\sin\theta = \tan\theta\cdot\cos\theta = -2\cdot\frac{1}{\sqrt5} = -\frac{2}{\sqrt5} = -\frac{2\sqrt5}{5}$$
 <b>วาดสามเหลี่ยมอ้างอิง:</b> ข้ามยาว $2$ ชิดยาว $1$ ด้านตรงข้ามมุมฉาก $\sqrt5$ แล้วใส่เครื่องหมายตามจตุภาค
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 3""",
     ),
     dict(
         level=2,
         topic=r"มุมสองเท่า",
         q=r"""สำหรับ $\theta$ ที่ทำให้นิยามได้ $\dfrac{\sin 2\theta}{1 + \cos 2\theta}$ เท่ากับข้อใด""",
-        choices=[r"$\cot\theta$", r"$\sin\theta$", r"$2\tan\theta$", r"$\cos\theta$", r"$\tan\theta$"],
-        answer=5,
+        choices=[r"$2\tan\theta$", r"$\cot\theta$", r"$\cos\theta$", r"$\tan\theta$", r"$\sin\theta$"],
+        answer=4,
         sol=r"""ใช้สูตรมุมสองเท่า $\sin 2\theta = 2\sin\theta\cos\theta$ และ $1 + \cos 2\theta = 2\cos^{2}\theta$
 $$\frac{\sin 2\theta}{1 + \cos 2\theta} = \frac{2\sin\theta\cos\theta}{2\cos^{2}\theta} = \frac{\sin\theta}{\cos\theta} = \tan\theta$$
 <b>สังเกต:</b> ถ้าเป็น $\dfrac{\sin 2\theta}{1 - \cos 2\theta}$ จะได้ $\cot\theta$ (ตัวลวง)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=2,
@@ -57,73 +57,73 @@ $$\frac{\sin 2\theta}{1 + \cos 2\theta} = \frac{2\sin\theta\cos\theta}{2\cos^{2}
         level=2,
         topic=r"ฟังก์ชันตรีโกณมิติผกผัน",
         q=r"""ค่าของ $\sin\left(\arccos\left(-\dfrac12\right)\right)$ เท่ากับข้อใด""",
-        choices=[r"$-\frac{\sqrt3}{2}$", r"$\frac12$", r"$\frac{\sqrt3}{2}$", r"$-\frac12$", r"$1$"],
-        answer=3,
+        choices=[r"$-\frac{\sqrt3}{2}$", r"$1$", r"$-\frac12$", r"$\frac12$", r"$\frac{\sqrt3}{2}$"],
+        answer=5,
         sol=r"""เรนจ์หลักของ $\arccos$ คือ $[0, \pi]$ หามุมในช่วงนี้ที่ $\cos = -\frac12$ ได้ $\dfrac{2\pi}{3}$
 $$\arccos\left(-\frac12\right) = \frac{2\pi}{3}$$
 $$\sin\frac{2\pi}{3} = \frac{\sqrt3}{2}$$
 <b>กับดัก:</b> ถ้าเลือกมุม $-\frac{2\pi}{3}$ หรือ $\frac{4\pi}{3}$ (นอกเรนจ์หลัก) จะได้ $-\frac{\sqrt3}{2}$ ซึ่งผิด
 (ทั่วไป $\sin(\arccos x) = \sqrt{1 - x^{2}} \ge 0$)
 
-ตอบ ข้อ 3""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=2,
         topic=r"ฟังก์ชันตรีโกณมิติผกผัน",
         q=r"""ค่าของ $\arctan\dfrac12 + \arctan\dfrac13$ เท่ากับข้อใด""",
-        choices=[r"$\frac{\pi}{4}$", r"$\frac{\pi}{3}$", r"$\frac{\pi}{6}$", r"$\frac{3\pi}{4}$", r"$\frac{\pi}{2}$"],
-        answer=1,
+        choices=[r"$\frac{\pi}{2}$", r"$\frac{3\pi}{4}$", r"$\frac{\pi}{3}$", r"$\frac{\pi}{4}$", r"$\frac{\pi}{6}$"],
+        answer=4,
         sol=r"""ให้ $A = \arctan\frac12$, $B = \arctan\frac13$ ทั้งคู่อยู่ใน $\left(0, \frac{\pi}{4}\right)$ จึงได้ $0 \lt A + B \lt \frac{\pi}{2}$
 $$\tan(A + B) = \frac{\frac12 + \frac13}{1 - \frac16} = \frac{5/6}{5/6} = 1$$
 มุมใน $\left(0, \frac{\pi}{2}\right)$ ที่ $\tan = 1$ คือ $\dfrac{\pi}{4}$
 <b>หมายเหตุ:</b> ต้องระบุช่วงของ $A + B$ ก่อน เพราะ $\tan = 1$ ที่ $\frac{5\pi}{4}$ ด้วย
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=2,
         topic=r"มุมสองเท่า",
         q=r"""ค่าของ $\cos^{4}\dfrac{\pi}{8} - \sin^{4}\dfrac{\pi}{8}$ เท่ากับข้อใด""",
-        choices=[r"$\frac12$", r"$1$", r"$\frac{\sqrt2}{2}$", r"$\frac{\sqrt3}{2}$", r"$0$"],
-        answer=3,
+        choices=[r"$\frac{\sqrt2}{2}$", r"$\frac{\sqrt3}{2}$", r"$\frac12$", r"$1$", r"$0$"],
+        answer=1,
         sol=r"""แยกตัวประกอบแบบผลต่างกำลังสอง
 $$\cos^{4}x - \sin^{4}x = (\cos^{2}x - \sin^{2}x)(\cos^{2}x + \sin^{2}x) = \cos 2x\cdot 1$$
 แทน $x = \dfrac{\pi}{8}$:
 $$\cos\frac{\pi}{4} = \frac{\sqrt2}{2}$$
 
-ตอบ ข้อ 3""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=2,
         topic=r"จำนวนคำตอบของสมการตรีโกณมิติ",
         q=r"""สมการ $\sin 2x = \dfrac12$ มีคำตอบในช่วง $[0, 2\pi)$ ทั้งหมดกี่คำตอบ""",
-        choices=[r"$1$", r"$2$", r"$3$", r"$4$", r"$8$"],
-        answer=4,
+        choices=[r"$4$", r"$1$", r"$2$", r"$3$", r"$8$"],
+        answer=1,
         sol=r"""ให้ $u = 2x$ เมื่อ $x \in [0, 2\pi)$ จะได้ $u \in [0, 4\pi)$ (สองรอบวงกลม)
 $\sin u = \frac12$ มีคำตอบ $2$ ค่าต่อรอบ คือ $u = \frac{\pi}{6}, \frac{5\pi}{6}$ และรอบที่สอง $u = \frac{13\pi}{6}, \frac{17\pi}{6}$
 จึงได้ $x = \dfrac{\pi}{12}, \dfrac{5\pi}{12}, \dfrac{13\pi}{12}, \dfrac{17\pi}{12}$ รวม $4$ คำตอบ
 <b>กับดัก:</b> ลืมขยายช่วงของ $u$ เป็นสองรอบ จะได้แค่ $2$ คำตอบ
 
-ตอบ ข้อ 4""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=2,
         topic=r"กฎของโคไซน์ (หามุม)",
         q=r"""รูปสามเหลี่ยม $ABC$ มี $a = 7$, $b = 8$ และ $c = 13$ มุม $C$ มีขนาดเท่าใด""",
-        choices=[r"$60^\circ$", r"$90^\circ$", r"$135^\circ$", r"$150^\circ$", r"$120^\circ$"],
-        answer=5,
+        choices=[r"$60^\circ$", r"$120^\circ$", r"$150^\circ$", r"$90^\circ$", r"$135^\circ$"],
+        answer=2,
         sol=r"""กฎของโคไซน์ $\cos C = \dfrac{a^{2} + b^{2} - c^{2}}{2ab}$
 $$\cos C = \frac{49 + 64 - 169}{2(7)(8)} = \frac{-56}{112} = -\frac12$$
 $0^\circ \lt C \lt 180^\circ$ จึงได้ $C = 120^\circ$
 (ด้าน $c = 13$ ยาวที่สุด มุม $C$ จึงใหญ่ที่สุด และ $\cos C \lt 0$ แสดงว่าเป็นมุมป้าน)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 2""",
     ),
     dict(
         level=2,
         topic=r"พื้นที่รูปสี่เหลี่ยมด้านขนาน",
         q=r"""รูปสี่เหลี่ยมด้านขนานมีด้านยาว $6$ และ $10$ หน่วย และมีมุมภายในมุมหนึ่งเท่ากับ $150^\circ$ พื้นที่ของรูปนี้เท่ากับกี่ตารางหน่วย""",
-        choices=[r"$60$", r"$30$", r"$15$", r"$30\sqrt3$", r"$15\sqrt3$"],
+        choices=[r"$15$", r"$30$", r"$60$", r"$15\sqrt3$", r"$30\sqrt3$"],
         answer=2,
         sol=r"""เส้นทแยงมุมแบ่งสี่เหลี่ยมด้านขนานเป็นสามเหลี่ยมเท่ากันสองรูป
 $$\text{พื้นที่} = 2\cdot\frac12(6)(10)\sin 150^\circ = 60\cdot\frac12 = 30$$
@@ -136,46 +136,46 @@ $$\text{พื้นที่} = 2\cdot\frac12(6)(10)\sin 150^\circ = 60\cdot\fr
         level=3,
         topic=r"มุมสองเท่า",
         q=r"""ถ้า $\sin x + \cos x = \dfrac13$ เมื่อ $0 \lt x \lt \pi$ แล้ว $\sin 2x$ เท่ากับข้อใด""",
-        choices=[r"$\frac89$", r"$\frac29$", r"$-\frac29$", r"$-\frac49$", r"$-\frac89$"],
-        answer=5,
+        choices=[r"$\frac89$", r"$\frac29$", r"$-\frac89$", r"$-\frac29$", r"$-\frac49$"],
+        answer=3,
         sol=r"""ยกกำลังสองทั้งสองข้าง
 $$\sin^{2}x + 2\sin x\cos x + \cos^{2}x = \frac19 \Rightarrow 1 + \sin 2x = \frac19$$
 $$\sin 2x = \frac19 - 1 = -\frac89$$
 (สอดคล้องกับ $x$ ในจตุภาคที่ 2 ที่ $\sin x \gt 0$, $\cos x \lt 0$ ทำให้ $\sin 2x = 2\sin x\cos x \lt 0$)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 3""",
     ),
     dict(
         level=3,
         topic=r"มุมสามเท่า",
         q=r"""ถ้า $\sin\theta = \dfrac13$ แล้ว $\sin 3\theta$ เท่ากับข้อใด""",
-        choices=[r"$1$", r"$\frac{23}{27}$", r"$\frac{19}{27}$", r"$\frac{5}{27}$", r"$\frac{25}{27}$"],
-        answer=2,
+        choices=[r"$\frac{19}{27}$", r"$1$", r"$\frac{25}{27}$", r"$\frac{5}{27}$", r"$\frac{23}{27}$"],
+        answer=5,
         sol=r"""สูตรมุมสามเท่า $\sin 3\theta = 3\sin\theta - 4\sin^{3}\theta$
 $$\sin 3\theta = 3\cdot\frac13 - 4\cdot\frac{1}{27} = 1 - \frac{4}{27} = \frac{23}{27}$$
 <b>กับดัก:</b> $\sin 3\theta \ne 3\sin\theta = 1$
 
-ตอบ ข้อ 2""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=3,
         topic=r"ครึ่งมุม",
         q=r"""ถ้า $\cos\theta = -\dfrac{7}{25}$ และ $\pi \lt \theta \lt \dfrac{3\pi}{2}$ แล้ว $\sin\dfrac{\theta}{2}$ เท่ากับข้อใด""",
-        choices=[r"$\frac45$", r"$-\frac45$", r"$\frac35$", r"$-\frac35$", r"$\frac34$"],
-        answer=1,
+        choices=[r"$\frac35$", r"$-\frac35$", r"$\frac34$", r"$\frac45$", r"$-\frac45$"],
+        answer=4,
         sol=r"""สูตรครึ่งมุม $\sin^{2}\dfrac{\theta}{2} = \dfrac{1 - \cos\theta}{2} = \dfrac{1 + \frac{7}{25}}{2} = \dfrac{32}{50} = \dfrac{16}{25}$
 จึงได้ $\sin\dfrac{\theta}{2} = \pm\dfrac45$
 <b>เลือกเครื่องหมาย:</b> $\pi \lt \theta \lt \dfrac{3\pi}{2} \Rightarrow \dfrac{\pi}{2} \lt \dfrac{\theta}{2} \lt \dfrac{3\pi}{4}$ อยู่จตุภาคที่ 2 ซึ่ง $\sin$ เป็นบวก
 ดังนั้น $\sin\dfrac{\theta}{2} = \dfrac45$
 <b>กับดัก:</b> ใช้จตุภาคของ $\theta$ (จตุภาค 3) แทน $\frac{\theta}{2}$ จะได้ $-\frac45$
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=3,
         topic=r"ผลคูณเป็นผลบวก",
         q=r"""ค่าของ $\sin 20^\circ\sin 40^\circ\sin 80^\circ$ เท่ากับข้อใด""",
-        choices=[r"$\frac18$", r"$\frac{\sqrt3}{4}$", r"$\frac{\sqrt3}{8}$", r"$\frac14$", r"$\frac38$"],
+        choices=[r"$\frac18$", r"$\frac14$", r"$\frac{\sqrt3}{8}$", r"$\frac{\sqrt3}{4}$", r"$\frac38$"],
         answer=3,
         sol=r"""ใช้ $2\sin A\sin B = \cos(A - B) - \cos(A + B)$ กับ $\sin 20^\circ\sin 40^\circ$
 $$\sin 20^\circ\sin 40^\circ = \frac12(\cos 20^\circ - \cos 60^\circ) = \frac12\cos 20^\circ - \frac14$$
@@ -191,20 +191,20 @@ $$\frac12\left(\frac12\sin 80^\circ + \frac{\sqrt3}{4}\right) - \frac14\sin 80^\
         level=3,
         topic=r"ผลบวกเป็นผลคูณ",
         q=r"""ค่าของ $\cos 20^\circ + \cos 100^\circ + \cos 140^\circ$ เท่ากับข้อใด""",
-        choices=[r"$\frac12$", r"$-\frac12$", r"$1$", r"$0$", r"$\frac{\sqrt3}{2}$"],
-        answer=4,
+        choices=[r"$0$", r"$\frac{\sqrt3}{2}$", r"$\frac12$", r"$-\frac12$", r"$1$"],
+        answer=1,
         sol=r"""ใช้ $\cos A + \cos B = 2\cos\dfrac{A+B}{2}\cos\dfrac{A-B}{2}$ กับสองพจน์หลัง
 $$\cos 100^\circ + \cos 140^\circ = 2\cos 120^\circ\cos 20^\circ = 2\left(-\frac12\right)\cos 20^\circ = -\cos 20^\circ$$
 รวมกับพจน์แรก: $\cos 20^\circ - \cos 20^\circ = 0$
 (มุมทั้งสาม $20^\circ, 140^\circ, 260^\circ$ ห่างกัน $120^\circ$ เท่ากัน ผลบวก $\cos$ จึงเป็น $0$ และ $\cos 100^\circ = \cos 260^\circ$)
 
-ตอบ ข้อ 4""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=3,
         topic=r"สมการตรีโกณมิติรูปกำลังสอง",
         q=r"""ผลบวกของคำตอบทั้งหมดของสมการ $2\cos^{2}x - 3\cos x + 1 = 0$ เมื่อ $0 \le x \lt 2\pi$ เท่ากับข้อใด""",
-        choices=[r"$\pi$", r"$2\pi$", r"$\frac{7\pi}{3}$", r"$\frac{5\pi}{3}$", r"$3\pi$"],
+        choices=[r"$\pi$", r"$2\pi$", r"$3\pi$", r"$\frac{7\pi}{3}$", r"$\frac{5\pi}{3}$"],
         answer=2,
         sol=r"""แยกตัวประกอบโดยมอง $\cos x$ เป็นตัวแปร
 $$(2\cos x - 1)(\cos x - 1) = 0 \Rightarrow \cos x = \frac12 \ \text{หรือ}\ \cos x = 1$$
@@ -219,59 +219,59 @@ $$(2\cos x - 1)(\cos x - 1) = 0 \Rightarrow \cos x = \frac12 \ \text{หรื�
         level=3,
         topic=r"สมการตรีโกณมิติ (ใช้มุมสองเท่า)",
         q=r"""ผลบวกของคำตอบทั้งหมดของสมการ $\sin x = \cos 2x$ เมื่อ $0 \le x \lt 2\pi$ เท่ากับข้อใด""",
-        choices=[r"$\pi$", r"$\frac{3\pi}{2}$", r"$2\pi$", r"$\frac{5\pi}{2}$", r"$3\pi$"],
-        answer=4,
+        choices=[r"$2\pi$", r"$\frac{3\pi}{2}$", r"$3\pi$", r"$\pi$", r"$\frac{5\pi}{2}$"],
+        answer=5,
         sol=r"""เปลี่ยน $\cos 2x = 1 - 2\sin^{2}x$ ให้เหลือแต่ $\sin$
 $$\sin x = 1 - 2\sin^{2}x \Rightarrow 2\sin^{2}x + \sin x - 1 = 0 \Rightarrow (2\sin x - 1)(\sin x + 1) = 0$$
 • $\sin x = \frac12$: $x = \dfrac{\pi}{6}, \dfrac{5\pi}{6}$
 • $\sin x = -1$: $x = \dfrac{3\pi}{2}$
 ผลบวก $= \dfrac{\pi}{6} + \dfrac{5\pi}{6} + \dfrac{3\pi}{2} = \pi + \dfrac{3\pi}{2} = \dfrac{5\pi}{2}$
 
-ตอบ ข้อ 4""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=3,
         topic=r"ค่าสูงสุดของ a sin x + b cos x",
         q=r"""ค่าสูงสุดของฟังก์ชัน $y = 3\sin x + 4\cos x + 2$ เท่ากับข้อใด""",
-        choices=[r"$9$", r"$5$", r"$7$", r"$6$", r"$3$"],
-        answer=3,
+        choices=[r"$7$", r"$5$", r"$6$", r"$3$", r"$9$"],
+        answer=1,
         sol=r"""ทฤษฎี: $a\sin x + b\cos x = R\sin(x + \alpha)$ เมื่อ $R = \sqrt{a^{2} + b^{2}}$ จึงมีค่าอยู่ใน $[-R, R]$
 $$R = \sqrt{3^{2} + 4^{2}} = 5$$
 ดังนั้น $-5 + 2 \le y \le 5 + 2$ ค่าสูงสุดคือ $7$
 <b>กับดัก:</b> คิดว่าค่าสูงสุดของ $3\sin x$ และ $4\cos x$ เกิดพร้อมกัน ได้ $3 + 4 + 2 = 9$ ซึ่งเป็นไปไม่ได้
 
-ตอบ ข้อ 3""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=3,
         topic=r"ฟังก์ชันตรีโกณมิติผกผัน",
         q=r"""ค่าของ $\tan\left(\arcsin\dfrac13\right)$ เท่ากับข้อใด""",
-        choices=[r"$\frac{\sqrt2}{4}$", r"$2\sqrt2$", r"$\frac{\sqrt2}{3}$", r"$\frac13$", r"$\frac{3\sqrt2}{4}$"],
-        answer=1,
+        choices=[r"$2\sqrt2$", r"$\frac13$", r"$\frac{\sqrt2}{4}$", r"$\frac{\sqrt2}{3}$", r"$\frac{3\sqrt2}{4}$"],
+        answer=3,
         sol=r"""ให้ $\theta = \arcsin\frac13$ จึงได้ $\sin\theta = \frac13$ และ $\theta \in \left(0, \frac{\pi}{2}\right)$
 $$\cos\theta = \sqrt{1 - \frac19} = \frac{2\sqrt2}{3}$$
 $$\tan\theta = \frac{1/3}{2\sqrt2/3} = \frac{1}{2\sqrt2} = \frac{\sqrt2}{4}$$
 <b>กับดัก:</b> ตัวเลือก $2\sqrt2$ คือ $\cot\theta$ (กลับเศษส่วน)
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 3""",
     ),
     dict(
         level=3,
         topic=r"เรนจ์หลักของฟังก์ชันผกผัน",
         q=r"""ค่าของ $\arcsin\left(\sin\dfrac{5\pi}{6}\right)$ เท่ากับข้อใด""",
-        choices=[r"$\frac{5\pi}{6}$", r"$-\frac{\pi}{6}$", r"$-\frac{5\pi}{6}$", r"$\frac{7\pi}{6}$", r"$\frac{\pi}{6}$"],
-        answer=5,
+        choices=[r"$-\frac{5\pi}{6}$", r"$\frac{5\pi}{6}$", r"$-\frac{\pi}{6}$", r"$\frac{\pi}{6}$", r"$\frac{7\pi}{6}$"],
+        answer=4,
         sol=r"""คำนวณข้างในก่อน: $\sin\dfrac{5\pi}{6} = \dfrac12$
 จากนั้น $\arcsin\dfrac12$ ต้องเป็นมุมในเรนจ์หลัก $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ ที่ $\sin = \frac12$ คือ $\dfrac{\pi}{6}$
 <b>กับดัก:</b> $\arcsin(\sin x) = x$ จริงเฉพาะเมื่อ $x \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ แต่ $\frac{5\pi}{6}$ อยู่นอกช่วง จึงตอบ $\frac{5\pi}{6}$ ไม่ได้
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=3,
         topic=r"กฎของไซน์ (กรณีกำกวม)",
         q=r"""รูปสามเหลี่ยม $ABC$ ที่มีมุม $A = 30^\circ$, $a = 5$ และ $b = 8$ สามารถสร้างได้ทั้งหมดกี่รูป (ที่ไม่เท่ากันทุกประการ)""",
-        choices=[r"$0$ รูป", r"$1$ รูป", r"$2$ รูป", r"$3$ รูป", r"มากมายนับไม่ถ้วน"],
+        choices=[r"$1$ รูป", r"$0$ รูป", r"$2$ รูป", r"$3$ รูป", r"มากมายนับไม่ถ้วน"],
         answer=3,
         sol=r"""กฎของไซน์: $\sin B = \dfrac{b\sin A}{a} = \dfrac{8\cdot\frac12}{5} = \dfrac45$
 มุม $B$ ที่ $\sin B = 0.8$ มีสองค่า: $B_1 \approx 53.1^\circ$ (มุมแหลม) และ $B_2 = 180^\circ - B_1 \approx 126.9^\circ$ (มุมป้าน)
@@ -287,13 +287,13 @@ $$\tan\theta = \frac{1/3}{2\sqrt2/3} = \frac{1}{2\sqrt2} = \frac{\sqrt2}{4}$$
         level=3,
         topic=r"กฎของไซน์ (รัศมีวงกลมล้อมรอบ)",
         q=r"""รูปสามเหลี่ยม $ABC$ มี $a = 6$ และมุม $A = 30^\circ$ รัศมีของวงกลมที่ล้อมรอบรูปสามเหลี่ยมนี้ยาวเท่าใด""",
-        choices=[r"$3$", r"$12$", r"$6\sqrt3$", r"$3\sqrt3$", r"$6$"],
-        answer=5,
+        choices=[r"$6$", r"$12$", r"$6\sqrt3$", r"$3\sqrt3$", r"$3$"],
+        answer=1,
         sol=r"""กฎของไซน์แบบเต็ม: $\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R$ เมื่อ $R$ คือรัศมีวงกลมล้อมรอบ
 $$2R = \frac{6}{\sin 30^\circ} = \frac{6}{1/2} = 12 \Rightarrow R = 6$$
 <b>กับดัก:</b> ลืมหารด้วย $2$ ตอบ $12$ (ซึ่งเป็นเส้นผ่านศูนย์กลาง)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=3,
@@ -330,14 +330,14 @@ $$2R = \frac{6}{\sin 30^\circ} = \frac{6}{1/2} = 12 \Rightarrow R = 6$$
         level=3,
         topic=r"ผลบวกเป็นผลคูณ (เอกลักษณ์)",
         q=r"""สำหรับ $x$ ที่ทำให้นิยามได้ $\dfrac{\sin x + \sin 3x}{\cos x + \cos 3x}$ เท่ากับข้อใด""",
-        choices=[r"$\tan 2x$", r"$\tan x$", r"$\cot 2x$", r"$\tan 4x$", r"$\sin 2x$"],
-        answer=1,
+        choices=[r"$\sin 2x$", r"$\cot 2x$", r"$\tan 4x$", r"$\tan x$", r"$\tan 2x$"],
+        answer=5,
         sol=r"""ใช้สูตรผลบวกเป็นผลคูณ
 • $\sin 3x + \sin x = 2\sin\dfrac{3x + x}{2}\cos\dfrac{3x - x}{2} = 2\sin 2x\cos x$
 • $\cos 3x + \cos x = 2\cos\dfrac{3x + x}{2}\cos\dfrac{3x - x}{2} = 2\cos 2x\cos x$
 $$\frac{2\sin 2x\cos x}{2\cos 2x\cos x} = \frac{\sin 2x}{\cos 2x} = \tan 2x$$
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=2,

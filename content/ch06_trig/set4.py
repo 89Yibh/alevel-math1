@@ -5,15 +5,15 @@ QUESTIONS = [
         level=4,
         topic=r"ผลคูณไซน์",
         q=r"""ค่าของ $\sin 10^\circ\sin 30^\circ\sin 50^\circ\sin 70^\circ$ เท่ากับข้อใด""",
-        choices=[r"$\frac18$", r"$\frac{1}{32}$", r"$\frac{1}{16}$", r"$\frac{\sqrt3}{16}$", r"$\frac14$"],
-        answer=3,
+        choices=[r"$\frac{\sqrt3}{16}$", r"$\frac{1}{32}$", r"$\frac14$", r"$\frac18$", r"$\frac{1}{16}$"],
+        answer=5,
         sol=r"""เปลี่ยนเป็นโคไซน์: $\sin 10^\circ = \cos 80^\circ$, $\sin 50^\circ = \cos 40^\circ$, $\sin 70^\circ = \cos 20^\circ$ และ $\sin 30^\circ = \frac12$
 $$\text{ค่าที่ต้องการ} = \frac12\cos 20^\circ\cos 40^\circ\cos 80^\circ$$
 คูณและหารด้วย $8\sin 20^\circ$ แล้วใช้ $2\sin u\cos u = \sin 2u$ สามครั้ง
 $$8\sin 20^\circ\cos 20^\circ\cos 40^\circ\cos 80^\circ = \sin 160^\circ = \sin 20^\circ \Rightarrow \cos 20^\circ\cos 40^\circ\cos 80^\circ = \frac18$$
 ดังนั้นค่าที่ต้องการ $= \frac12\cdot\frac18 = \frac{1}{16}$
 
-ตอบ ข้อ 3""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=4,
@@ -49,7 +49,7 @@ $$\sin\theta = \tan\theta\cos\theta = \frac{\tan\theta}{\sec\theta} = \frac{3/4}
         level=4,
         topic=r"กรณีเท่ากับของ a sin x + b cos x",
         q=r"""ถ้า $3\sin x + 4\cos x = 5$ แล้ว $\tan x$ เท่ากับข้อใด""",
-        choices=[r"$\frac43$", r"$-\frac34$", r"$1$", r"$\frac34$", r"$\frac54$"],
+        choices=[r"$\frac54$", r"$-\frac34$", r"$\frac43$", r"$\frac34$", r"$1$"],
         answer=4,
         sol=r"""ค่าสูงสุดของ $3\sin x + 4\cos x$ คือ $\sqrt{9 + 16} = 5$ จึงเป็นกรณีที่เกิดค่าสูงสุดพอดี
 เขียน $3\sin x + 4\cos x = 5\left(\frac35\sin x + \frac45\cos x\right) = 5\cos(x - \alpha)$ เมื่อ $\cos\alpha = \frac45$, $\sin\alpha = \frac35$
@@ -63,8 +63,8 @@ $$\tan x = \frac{3/5}{4/5} = \frac34$$
         level=4,
         topic=r"เรนจ์หลักของ arccos",
         q=r"""ค่าของ $\arccos(\cos 10)$ (เมื่อ $10$ หน่วยเป็นเรเดียน) เท่ากับข้อใด""",
-        choices=[r"$4\pi - 10$", r"$10 - 2\pi$", r"$10 - 3\pi$", r"$3\pi - 10$", r"$10$"],
-        answer=1,
+        choices=[r"$3\pi - 10$", r"$4\pi - 10$", r"$10 - 2\pi$", r"$10 - 3\pi$", r"$10$"],
+        answer=2,
         sol=r"""ต้องหามุม $\theta \in [0, \pi]$ ที่ $\cos\theta = \cos 10$
 ใช้สมบัติ $\cos(2k\pi - x) = \cos x$ และ $\cos(x - 2k\pi) = \cos x$
 • $10 - 2\pi \approx 3.717$ อยู่นอก $[0, \pi]$ (เกิน $\pi \approx 3.142$)
@@ -72,14 +72,14 @@ $$\tan x = \frac{3/5}{4/5} = \frac34$$
 ดังนั้น $\arccos(\cos 10) = 4\pi - 10$
 <b>กับดัก:</b> $10 - 3\pi \approx 0.575$ อยู่ในช่วงก็จริง แต่ $\cos(10 - 3\pi) = -\cos 10$ ผิดเครื่องหมาย
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 2""",
     ),
     dict(
         level=4,
         topic=r"สมการตรีโกณมิติ",
         q=r"""ผลบวกของคำตอบทั้งหมดของสมการ $2\sin^{2}x + \sin^{2}2x = 2$ เมื่อ $0 \le x \le \pi$ เท่ากับข้อใด""",
-        choices=[r"$\pi$", r"$\frac{3\pi}{2}$", r"$2\pi$", r"$\frac{5\pi}{4}$", r"$\frac{3\pi}{4}$"],
-        answer=2,
+        choices=[r"$2\pi$", r"$\pi$", r"$\frac{3\pi}{4}$", r"$\frac{5\pi}{4}$", r"$\frac{3\pi}{2}$"],
+        answer=5,
         sol=r"""ย้ายข้าง: $\sin^{2}2x = 2 - 2\sin^{2}x = 2\cos^{2}x$
 และ $\sin^{2}2x = 4\sin^{2}x\cos^{2}x$
 $$4\sin^{2}x\cos^{2}x - 2\cos^{2}x = 0 \Rightarrow 2\cos^{2}x\,(2\sin^{2}x - 1) = 0$$
@@ -88,21 +88,21 @@ $$4\sin^{2}x\cos^{2}x - 2\cos^{2}x = 0 \Rightarrow 2\cos^{2}x\,(2\sin^{2}x - 1) 
 ผลบวก $= \dfrac{\pi}{4} + \dfrac{\pi}{2} + \dfrac{3\pi}{4} = \dfrac{3\pi}{2}$
 <b>กับดัก:</b> หารด้วย $\cos^2 x$ จะทำให้ $x = \frac{\pi}{2}$ หายไป
 
-ตอบ ข้อ 2""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=4,
         topic=r"กฎของโคไซน์ (ชนิดของสามเหลี่ยม)",
         q=r"""รูปสามเหลี่ยม $ABC$ มีความยาวด้านสอดคล้องกับ $a = 2b\cos C$ ข้อใดจริงเสมอ""",
-        choices=[r"$A = 90^\circ$", r"$a = b$", r"$a = c$", r"$b = c$", r"$C = 60^\circ$"],
-        answer=4,
+        choices=[r"$b = c$", r"$C = 60^\circ$", r"$a = b$", r"$a = c$", r"$A = 90^\circ$"],
+        answer=1,
         sol=r"""แทน $\cos C$ ด้วยกฎของโคไซน์ $\cos C = \dfrac{a^{2} + b^{2} - c^{2}}{2ab}$
 $$a = 2b\cdot\frac{a^{2} + b^{2} - c^{2}}{2ab} = \frac{a^{2} + b^{2} - c^{2}}{a}$$
 $$a^{2} = a^{2} + b^{2} - c^{2} \Rightarrow b^{2} = c^{2} \Rightarrow b = c$$
 สามเหลี่ยมเป็นหน้าจั่วที่มี $b = c$ (มุม $B = C$)
 <b>อีกวิธี:</b> สูตรภาพฉาย $a = b\cos C + c\cos B$ เทียบกับ $a = 2b\cos C$ ได้ $b\cos C = c\cos B$ ซึ่งนำไปสู่ $\sin(B - C) = 0$
 
-ตอบ ข้อ 4""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=4,
@@ -122,8 +122,8 @@ $$10\sqrt3 = \frac{AD}{4}(5 + 8) = \frac{13\,AD}{4} \Rightarrow AD = \frac{40\sq
         level=4,
         topic=r"จำนวนจุดตัดของกราฟ",
         q=r"""สมการ $\sin x = \log x$ (ลอการิทึมฐาน $10$) มีคำตอบที่เป็นจำนวนจริงทั้งหมดกี่คำตอบ""",
-        choices=[r"$1$", r"$2$", r"$4$", r"$10$", r"$3$"],
-        answer=5,
+        choices=[r"$1$", r"$2$", r"$4$", r"$3$", r"$10$"],
+        answer=4,
         sol=r"""ต้องมี $x \gt 0$ และเพราะ $\sin x \le 1$ จึงต้องมี $\log x \le 1$ คือ $0 \lt x \le 10$
 พิจารณาเป็นช่วง ($\pi \approx 3.14$, $2\pi \approx 6.28$, $3\pi \approx 9.42$):
 • $0 \lt x \lt 1$: $\log x \lt 0 \lt \sin x$ ไม่ตัด
@@ -133,7 +133,7 @@ $$10\sqrt3 = \frac{AD}{4}(5 + 8) = \frac{13\,AD}{4} \Rightarrow AD = \frac{40\sq
 • $(3\pi, 10]$: $\sin x \lt 0$ ไม่ตัด
 รวม $1 + 2 = 3$ คำตอบ
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=4,
@@ -153,27 +153,27 @@ $$\cos C = \frac{9 + 25 - 49}{2(3)(5)} = -\frac12 = -\frac{7}{14}$$
         level=4,
         topic=r"ครึ่งมุม (tan π/8)",
         q=r"""ค่าของ $\tan^{2}\dfrac{\pi}{8} + \cot^{2}\dfrac{\pi}{8}$ เท่ากับข้อใด""",
-        choices=[r"$4$", r"$2\sqrt2$", r"$8$", r"$6$", r"$4\sqrt2$"],
-        answer=4,
+        choices=[r"$4$", r"$6$", r"$4\sqrt2$", r"$2\sqrt2$", r"$8$"],
+        answer=2,
         sol=r"""สูตรครึ่งมุม $\tan\dfrac{\theta}{2} = \dfrac{1 - \cos\theta}{\sin\theta}$ กับ $\theta = \dfrac{\pi}{4}$
 $$\tan\frac{\pi}{8} = \frac{1 - \frac{\sqrt2}{2}}{\frac{\sqrt2}{2}} = \sqrt2 - 1,\qquad \cot\frac{\pi}{8} = \frac{1}{\sqrt2 - 1} = \sqrt2 + 1$$
 $$(\sqrt2 - 1)^{2} + (\sqrt2 + 1)^{2} = (3 - 2\sqrt2) + (3 + 2\sqrt2) = 6$$
 <b>อีกวิธี:</b> $\tan^{2}u + \cot^{2}u = (\tan u + \cot u)^{2} - 2 = \left(\frac{2}{\sin 2u}\right)^{2} - 2 = \frac{4}{1/2} - 2 = 6$
 
-ตอบ ข้อ 4""",
+ตอบ ข้อ 2""",
     ),
     dict(
         level=4,
         topic=r"ผลบวก arctan สามพจน์",
         q=r"""ค่าของ $\arctan\dfrac12 + \arctan\dfrac15 + \arctan\dfrac18$ เท่ากับข้อใด""",
-        choices=[r"$\frac{\pi}{4}$", r"$\frac{\pi}{3}$", r"$\frac{\pi}{6}$", r"$\frac{\pi}{2}$", r"$\frac{3\pi}{4}$"],
-        answer=1,
+        choices=[r"$\frac{\pi}{6}$", r"$\frac{3\pi}{4}$", r"$\frac{\pi}{2}$", r"$\frac{\pi}{3}$", r"$\frac{\pi}{4}$"],
+        answer=5,
         sol=r"""รวมทีละคู่ด้วย $\tan(A + B) = \dfrac{\tan A + \tan B}{1 - \tan A\tan B}$
 <b>คู่แรก:</b> $\dfrac{\frac12 + \frac15}{1 - \frac{1}{10}} = \dfrac{7/10}{9/10} = \dfrac79$
 <b>รวมพจน์ที่สาม:</b> $\dfrac{\frac79 + \frac18}{1 - \frac{7}{72}} = \dfrac{65/72}{65/72} = 1$
 แต่ละมุมเป็นบวกและน้อยกว่า $\arctan\frac12 \lt \frac{\pi}{6}$ ผลบวกจึงอยู่ใน $\left(0, \frac{\pi}{2}\right)$ มุมที่ $\tan = 1$ คือ $\dfrac{\pi}{4}$
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=5,
@@ -194,7 +194,7 @@ $$2\sin 2x\cos x + \sin 2x = \sin 2x\,(2\cos x + 1) = 0$$
         level=5,
         topic=r"ค่าต่ำสุดของนิพจน์ตรีโกณมิติ",
         q=r"""ค่าต่ำสุดของ $\left(\sin x + \dfrac{1}{\sin x}\right)^{2} + \left(\cos x + \dfrac{1}{\cos x}\right)^{2}$ เมื่อ $0 \lt x \lt \dfrac{\pi}{2}$ เท่ากับข้อใด""",
-        choices=[r"$8$", r"$9$", r"$4$", r"$5$", r"$10$"],
+        choices=[r"$10$", r"$9$", r"$5$", r"$4$", r"$8$"],
         answer=2,
         sol=r"""กระจายกำลังสอง
 $$\sin^{2}x + 2 + \frac{1}{\sin^{2}x} + \cos^{2}x + 2 + \frac{1}{\cos^{2}x} = 5 + \frac{1}{\sin^{2}x} + \frac{1}{\cos^{2}x}$$
@@ -209,8 +209,8 @@ $$\sin^{2}x + 2 + \frac{1}{\sin^{2}x} + \cos^{2}x + 2 + \frac{1}{\cos^{2}x} = 5 
         level=5,
         topic=r"เอกลักษณ์ tan ในรูปสามเหลี่ยม",
         q=r"""รูปสามเหลี่ยม $ABC$ มี $\tan A : \tan B : \tan C = 1 : 2 : 3$ ค่าของ $\tan A\tan B\tan C$ เท่ากับข้อใด""",
-        choices=[r"$1$", r"$2$", r"$3$", r"$36$", r"$6$"],
-        answer=5,
+        choices=[r"$2$", r"$36$", r"$6$", r"$3$", r"$1$"],
+        answer=3,
         sol=r"""ในรูปสามเหลี่ยม (ที่ไม่มีมุมฉาก) $A + B + C = \pi$ จะได้เอกลักษณ์
 $$\tan A + \tan B + \tan C = \tan A\tan B\tan C$$
 (มาจาก $\tan C = -\tan(A + B) = -\dfrac{\tan A + \tan B}{1 - \tan A\tan B}$)
@@ -220,14 +220,14 @@ $$6k = 6k^{3} \Rightarrow k^{2} = 1 \Rightarrow k = \pm 1$$
 $$\tan A\tan B\tan C = 1\cdot 2\cdot 3 = 6$$
 (มุมจริงคือ $45^\circ$, $\approx 63.4^\circ$, $\approx 71.6^\circ$ รวม $180^\circ$ ✓)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 3""",
     ),
     dict(
         level=5,
         topic=r"สมการฟังก์ชันตรีโกณมิติผกผัน",
         q=r"""คำตอบของสมการ $\arctan 2x + \arctan 3x = \dfrac{\pi}{4}$ คือข้อใด""",
-        choices=[r"$-1$", r"$\frac16$ และ $-1$", r"$\frac13$", r"$-\frac16$", r"$\frac16$"],
-        answer=5,
+        choices=[r"$\frac16$", r"$\frac16$ และ $-1$", r"$\frac13$", r"$-\frac16$", r"$-1$"],
+        answer=1,
         sol=r"""ใส่ $\tan$ ทั้งสองข้าง
 $$\frac{2x + 3x}{1 - 6x^{2}} = 1 \Rightarrow 6x^{2} + 5x - 1 = 0 \Rightarrow (6x - 1)(x + 1) = 0$$
 ได้ $x = \frac16$ หรือ $x = -1$ ต้อง<b>ตรวจกลับ</b> เพราะการใส่ $\tan$ อาจเพิ่มคำตอบเกิน
@@ -235,7 +235,7 @@ $$\frac{2x + 3x}{1 - 6x^{2}} = 1 \Rightarrow 6x^{2} + 5x - 1 = 0 \Rightarrow (6x
 • $x = -1$: $\arctan(-2) + \arctan(-3)$ เป็นผลบวกของมุมลบ ได้ $-\frac{3\pi}{4} \ne \frac{\pi}{4}$ ✗
 คำตอบคือ $x = \frac16$ เท่านั้น
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 1""",
     ),
     dict(
         level=5,
@@ -258,7 +258,7 @@ $$\frac{2x + 3x}{1 - 6x^{2}} = 1 \Rightarrow 6x^{2} + 5x - 1 = 0 \Rightarrow (6x
         level=5,
         topic=r"มุมเงยในสามมิติ",
         q=r"""หอคอยตั้งตรงที่จุด $O$ ชายคนหนึ่งยืนที่จุด $A$ ซึ่งอยู่ทางทิศใต้ของหอคอย มองเห็นยอดหอคอยเป็นมุมเงย $60^\circ$ จากนั้นเดินไปทางทิศตะวันออก $200$ เมตรถึงจุด $B$ มองเห็นยอดหอคอยเป็นมุมเงย $30^\circ$ หอคอยสูงกี่เมตร""",
-        choices=[r"$100\sqrt3$", r"$50\sqrt3$", r"$100$", r"$50\sqrt6$", r"$100\sqrt6$"],
+        choices=[r"$100\sqrt3$", r"$100\sqrt6$", r"$100$", r"$50\sqrt6$", r"$50\sqrt3$"],
         answer=4,
         sol=r"""ให้หอคอยสูง $h$
 • $OA = \dfrac{h}{\tan 60^\circ} = \dfrac{h}{\sqrt3}$
@@ -274,7 +274,7 @@ $$h = \sqrt{15000} = 50\sqrt6 \approx 122.5 \text{ เมตร}$$
         level=5,
         topic=r"ผลบวกโคไซน์ (มุม 2π/7)",
         q=r"""ค่าของ $\cos\dfrac{2\pi}{7} + \cos\dfrac{4\pi}{7} + \cos\dfrac{6\pi}{7}$ เท่ากับข้อใด""",
-        choices=[r"$-\frac12$", r"$\frac12$", r"$0$", r"$-1$", r"$-\frac18$"],
+        choices=[r"$-\frac12$", r"$-1$", r"$0$", r"$\frac12$", r"$-\frac18$"],
         answer=1,
         sol=r"""ให้ $S$ เป็นผลบวก และ $\theta = \frac{\pi}{7}$ คูณด้วย $2\sin\theta$ แล้วใช้ $2\sin\theta\cos k\theta = \sin(k+1)\theta - \sin(k-1)\theta$
 $$2\sin\theta\,S = (\sin 3\theta - \sin\theta) + (\sin 5\theta - \sin 3\theta) + (\sin 7\theta - \sin 5\theta)$$
@@ -287,8 +287,8 @@ $$2\sin\theta\,S = -\sin\theta \Rightarrow S = -\frac12$$
         level=5,
         topic=r"สมการกำลังสี่",
         q=r"""ผลบวกของคำตอบทั้งหมดของสมการ $\sin^{4}x + \cos^{4}x = \dfrac58$ เมื่อ $0 \le x \lt \pi$ เท่ากับข้อใด""",
-        choices=[r"$\pi$", r"$2\pi$", r"$\frac{3\pi}{2}$", r"$\frac{5\pi}{2}$", r"$3\pi$"],
-        answer=2,
+        choices=[r"$3\pi$", r"$\frac{5\pi}{2}$", r"$\frac{3\pi}{2}$", r"$2\pi$", r"$\pi$"],
+        answer=4,
         sol=r"""$\sin^{4}x + \cos^{4}x = (\sin^{2}x + \cos^{2}x)^{2} - 2\sin^{2}x\cos^{2}x = 1 - \frac12\sin^{2}2x$
 $$1 - \frac12\sin^{2}2x = \frac58 \Rightarrow \sin^{2}2x = \frac34 \Rightarrow \sin 2x = \pm\frac{\sqrt3}{2}$$
 $x \in [0, \pi) \Rightarrow 2x \in [0, 2\pi)$: $2x = \frac{\pi}{3}, \frac{2\pi}{3}, \frac{4\pi}{3}, \frac{5\pi}{3}$
@@ -296,55 +296,55 @@ $x \in [0, \pi) \Rightarrow 2x \in [0, 2\pi)$: $2x = \frac{\pi}{3}, \frac{2\pi}{
 ผลบวก $= \frac{\pi + 2\pi + 4\pi + 5\pi}{6} = 2\pi$
 <b>กับดัก:</b> ลืมกรณี $\sin 2x = -\frac{\sqrt3}{2}$ จะได้ $\frac{\pi}{2}$
 
-ตอบ ข้อ 2""",
+ตอบ ข้อ 4""",
     ),
     dict(
         level=5,
         topic=r"ผลบวกมุมจากค่า tan",
         q=r"""กำหนดให้ $\alpha, \beta$ เป็นมุมแหลม ซึ่ง $\tan\alpha = \dfrac17$ และ $\tan\beta = \dfrac13$ ค่าของ $\alpha + 2\beta$ เท่ากับข้อใด""",
-        choices=[r"$\frac{\pi}{4}$", r"$\frac{\pi}{3}$", r"$\frac{\pi}{2}$", r"$\frac{3\pi}{4}$", r"$\frac{\pi}{6}$"],
-        answer=1,
+        choices=[r"$\frac{\pi}{6}$", r"$\frac{\pi}{2}$", r"$\frac{\pi}{3}$", r"$\frac{3\pi}{4}$", r"$\frac{\pi}{4}$"],
+        answer=5,
         sol=r"""<b>มุมสองเท่า:</b> $\tan 2\beta = \dfrac{2\cdot\frac13}{1 - \frac19} = \dfrac34$
 <b>ผลบวก:</b> $\tan(\alpha + 2\beta) = \dfrac{\frac17 + \frac34}{1 - \frac17\cdot\frac34} = \dfrac{25/28}{25/28} = 1$
 <b>ระบุช่วง:</b> $\tan\beta = \frac13 \lt \frac{1}{\sqrt3}$ จึงได้ $\beta \lt \frac{\pi}{6}$ และ $2\beta \lt \frac{\pi}{3}$; $\tan\alpha = \frac17 \lt \frac{1}{\sqrt3}$ จึงได้ $\alpha \lt \frac{\pi}{6}$
 ดังนั้น $0 \lt \alpha + 2\beta \lt \frac{\pi}{2}$ และมุมที่ $\tan = 1$ คือ $\dfrac{\pi}{4}$
 
-ตอบ ข้อ 1""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=5,
         topic=r"ผลคูณไซน์ (มุม π/14)",
         q=r"""ค่าของ $\sin\dfrac{\pi}{14}\sin\dfrac{3\pi}{14}\sin\dfrac{5\pi}{14}$ เท่ากับข้อใด""",
-        choices=[r"$\frac14$", r"$\frac18$", r"$\frac{1}{16}$", r"$\frac{\sqrt7}{8}$", r"$\frac{\sqrt7}{16}$"],
-        answer=2,
+        choices=[r"$\frac{\sqrt7}{16}$", r"$\frac14$", r"$\frac{1}{16}$", r"$\frac{\sqrt7}{8}$", r"$\frac18$"],
+        answer=5,
         sol=r"""ใช้ $\sin\theta = \cos\left(\frac{\pi}{2} - \theta\right)$:
 $\sin\frac{\pi}{14} = \cos\frac{6\pi}{14} = \cos\frac{3\pi}{7}$, $\sin\frac{3\pi}{14} = \cos\frac{2\pi}{7}$, $\sin\frac{5\pi}{14} = \cos\frac{\pi}{7}$
 ผลคูณ $= \cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7}$ และ $\cos\frac{3\pi}{7} = -\cos\frac{4\pi}{7}$
 หา $P = \cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}$: คูณด้วย $8\sin\frac{\pi}{7}$ ได้ $\sin\frac{8\pi}{7} = -\sin\frac{\pi}{7}$ จึงได้ $P = -\frac18$
 ดังนั้นค่าที่ต้องการ $= -P = \frac18$
 
-ตอบ ข้อ 2""",
+ตอบ ข้อ 5""",
     ),
     dict(
         level=5,
         topic=r"กฎของไซน์และโคไซน์ (นิพจน์มุม)",
         q=r"""รูปสามเหลี่ยม $ABC$ มี $a = 2$, $b = 3$ และ $c = 4$ ค่าของ $\dfrac{\sin(A - B)}{\sin C}$ เท่ากับข้อใด""",
-        choices=[r"$\frac{5}{16}$", r"$-\frac14$", r"$\frac14$", r"$-\frac59$", r"$-\frac{5}{16}$"],
-        answer=5,
+        choices=[r"$-\frac14$", r"$\frac14$", r"$-\frac{5}{16}$", r"$-\frac59$", r"$\frac{5}{16}$"],
+        answer=3,
         sol=r"""กระจาย $\sin(A - B) = \sin A\cos B - \cos A\sin B$ แล้วหารด้วย $\sin C$ ใช้กฎของไซน์ $\dfrac{\sin A}{\sin C} = \dfrac ac$, $\dfrac{\sin B}{\sin C} = \dfrac bc$
 $$\frac{\sin(A - B)}{\sin C} = \frac{a\cos B - b\cos A}{c}$$
 แทนกฎของโคไซน์: $a\cos B = \dfrac{a^{2} + c^{2} - b^{2}}{2c}$, $b\cos A = \dfrac{b^{2} + c^{2} - a^{2}}{2c}$
 $$\frac{a\cos B - b\cos A}{c} = \frac{2a^{2} - 2b^{2}}{2c^{2}} = \frac{a^{2} - b^{2}}{c^{2}} = \frac{4 - 9}{16} = -\frac{5}{16}$$
 (ค่าเป็นลบสมเหตุสมผล เพราะ $a \lt b$ ทำให้ $A \lt B$)
 
-ตอบ ข้อ 5""",
+ตอบ ข้อ 3""",
     ),
     dict(
         level=5,
         topic=r"กฎของโคไซน์ (ทิศทางการเดินเรือ)",
         q=r"""เรือสองลำออกจากท่าพร้อมกัน ลำแรกแล่นในทิศ N$10^\circ$E ด้วยอัตราเร็ว $20$ กิโลเมตรต่อชั่วโมง ลำที่สองแล่นในทิศ S$50^\circ$E ด้วยอัตราเร็ว $15$ กิโลเมตรต่อชั่วโมง เมื่อผ่านไป $2$ ชั่วโมง เรือทั้งสองอยู่ห่างกันกี่กิโลเมตร""",
-        choices=[r"$50$", r"$10\sqrt{13}$", r"$10\sqrt{37}$", r"$70$", r"$10\sqrt{31}$"],
-        answer=3,
+        choices=[r"$10\sqrt{31}$", r"$10\sqrt{37}$", r"$70$", r"$10\sqrt{13}$", r"$50$"],
+        answer=2,
         sol=r"""<b>หามุมระหว่างเส้นทาง:</b> วัดมุมจากทิศเหนือตามเข็มนาฬิกา
 • N$10^\circ$E คือ $10^\circ$
 • S$50^\circ$E คือ $180^\circ - 50^\circ = 130^\circ$
@@ -354,13 +354,13 @@ $$d^{2} = 40^{2} + 30^{2} - 2(40)(30)\cos 120^\circ = 1600 + 900 + 1200 = 3700$$
 $$d = 10\sqrt{37} \approx 60.8 \text{ กิโลเมตร}$$
 <b>กับดัก:</b> คิดมุมเป็น $60^\circ$ จะได้ $10\sqrt{13}$
 
-ตอบ ข้อ 3""",
+ตอบ ข้อ 2""",
     ),
     dict(
         level=5,
         topic=r"สมการตรีโกณมิติ (แยกตัวประกอบ)",
         q=r"""สมการ $\sin x + \cos x = 1 + \sin x\cos x$ มีคำตอบในช่วง $[0, 2\pi]$ ทั้งหมดกี่คำตอบ""",
-        choices=[r"$1$", r"$2$", r"$5$", r"$3$", r"$4$"],
+        choices=[r"$5$", r"$4$", r"$2$", r"$3$", r"$1$"],
         answer=4,
         sol=r"""ย้ายข้างแล้วจัดกลุ่ม
 $$1 + \sin x\cos x - \sin x - \cos x = 0 \Rightarrow (1 - \sin x) - \cos x(1 - \sin x) = 0$$

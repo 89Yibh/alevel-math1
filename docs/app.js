@@ -151,6 +151,8 @@
   function renderSet(cid, set) {
     const host = document.getElementById('exam');
     const st = loadState(cid, set.k);
+    // ถ้าชุดนี้ถูกปรับลำดับตัวเลือกหลังทำไปแล้ว ล้างคำตอบเก่า (คะแนนดีสุดยังอยู่)
+    if (st.v !== set.v) { if (Object.keys(st.ans).length && (st.v !== undefined || set.rs)) { st.ans = {}; st.shown = {}; st.submitted = false; st.start = null; } st.v = set.v; saveState(cid, set.k, st); }
     if (mode === 'exam' && !st.submitted && st.start == null) { st.start = Date.now(); saveState(cid, set.k, st); }
     const answered = () => set.qs.filter(q => done(q, st.ans[q.n])).length;
 

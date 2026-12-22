@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """แปลง content/<chapter>/set*.py -> docs/data/<chapter>.json และ docs/data/index.json"""
-import json, os, runpy, sys, glob
+import json, zlib, os, runpy, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from chapters import CHAPTERS, SUBJECTS, set_name
+from chapters import CHAPTERS, RESHUFFLED, SUBJECTS, set_name
 
 OUT = os.path.join(ROOT, "docs", "data")
 os.makedirs(OUT, exist_ok=True)
@@ -27,7 +27,7 @@ for cid, title, strand, subj in CHAPTERS:
             if q.get("stmts"):
                 it["st"] = q["stmts"]
             items.append(it)
-        sets.append({"k": k, "name": set_name(cid, k), "qs": items})
+        sets.append({"k": k, "name": set_name(cid, k), "v": zlib.crc32("".join(str(q["answer"]) for q in qs).encode()), **({"rs": 1} if f"{cid}/{k}" in RESHUFFLED else {}), "qs": items})
         total += len(items)
     if not sets:
         continue

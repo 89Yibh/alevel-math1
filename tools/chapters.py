@@ -88,3 +88,6 @@ _SCI_LEVELS = {1: (1, 5), 2: (2, 5), 3: (3, 5), 4: (4, 5)}
 _SCI_NAMES = {1: "ชุดที่ 1 · ครบทุกระดับ", 2: "ชุดที่ 2 · ปานกลาง-ยาก", 3: "ชุดที่ 3 · ระดับข้อสอบจริง", 4: "ชุดที่ 4 · ท้าทาย"}
 def set_levels(cid, k): return (_MATH_LEVELS if SUBJECT_OF.get(cid, "math1") == "math1" else _SCI_LEVELS).get(k, (1, 5))
 def set_name(cid, k): return (_MATH_NAMES if SUBJECT_OF.get(cid, "math1") == "math1" else _SCI_NAMES)[k]
+
+# ชุดที่สลับลำดับตัวเลือกหลังเผยแพร่แล้ว (เว็บจะล้างคำตอบเก่าของชุดเหล่านี้)
+RESHUFFLED = {"ch03_realnum/1"} | {f"{c}/{k}" for c in ("ch05_explog", "ch06_trig", "ch13_count") for k in (1, 2, 3, 4)} | {f"{c}/{k}" for c in ("ch14_prob", "ch15_dist") for k in (1, 2, 3)}
