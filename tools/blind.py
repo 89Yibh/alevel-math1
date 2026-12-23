@@ -8,7 +8,7 @@ import glob, json, os, re, runpy, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 
 def files(chs):
-    for p in sorted(glob.glob(os.path.join(ROOT, "content", "*", "set*.py"))):
+    for p in sorted(glob.glob(os.path.join(os.environ.get("BLIND_CONTENT") or os.path.join(ROOT, "content"), "*", "set*.py"))):
         c = os.path.basename(os.path.dirname(p)); k = p[-4]
         if not chs or c in chs or f"{c}_set{k}" in chs: yield f"{c}_set{k}", runpy.run_path(p)["QUESTIONS"]
 
