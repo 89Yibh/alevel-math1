@@ -364,19 +364,19 @@ $$\equiv \forall x\,[P(x) \to \sim Q(x)]$$
         level=2,
         topic=r"ค่าความจริงของรูปแบบประพจน์",
         q=r"""ถ้า $p$ และ $r$ มีค่าความจริงเป็นจริง และ $q$ มีค่าความจริงเป็นเท็จ ประพจน์ต่อไปนี้เป็นจริงกี่ประพจน์
-(1) $p \wedge (q \vee r)$
-(2) $(p \to q) \vee r$
-(3) $\sim p \leftrightarrow q$
-(4) $(q \to r) \to \sim r$
-(5) $(p \wedge q) \to \sim r$""",
+ก. $p \wedge (q \vee r)$
+ข. $(p \to q) \vee r$
+ค. $\sim p \leftrightarrow q$
+ง. $(q \to r) \to \sim r$
+จ. $(p \wedge q) \to \sim r$""",
         choices=[r"$1$", r"$2$", r"$3$", r"$4$", r"$5$"],
         answer=4,
         sol=r"""แทน $p \equiv T$, $q \equiv F$, $r \equiv T$
-(1) $T \wedge (F \vee T) \equiv T \wedge T \equiv T$ ✓
-(2) $(T \to F) \vee T \equiv F \vee T \equiv T$ ✓
-(3) $\sim p \leftrightarrow q \equiv F \leftrightarrow F \equiv T$ ✓
-(4) $(F \to T) \to F \equiv T \to F \equiv F$ ✗
-(5) $(T \wedge F) \to F \equiv F \to F \equiv T$ ✓
+ก. $T \wedge (F \vee T) \equiv T \wedge T \equiv T$ ✓
+ข. $(T \to F) \vee T \equiv F \vee T \equiv T$ ✓
+ค. $\sim p \leftrightarrow q \equiv F \leftrightarrow F \equiv T$ ✓
+ง. $(F \to T) \to F \equiv T \to F \equiv F$ ✗
+จ. $(T \wedge F) \to F \equiv F \to F \equiv T$ ✓
 เป็นจริง 4 ประพจน์
 
 ตอบ ข้อ 4""",

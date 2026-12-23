@@ -189,18 +189,18 @@ $$[-2, 3] \cap [-1, 1] = [-1, 1]$$
         level=4,
         topic=r"ตัวบ่งปริมาณสองตัวบนจำนวนจริง",
         q=r"""กำหนดเอกภพสัมพัทธ์เป็นเซตของจำนวนจริง ข้อความต่อไปนี้มีค่าความจริงเป็นจริงกี่ข้อ
-(1) $\forall x\,\exists y\,[x^2 \lt y \lt x^2 + 1]$
-(2) $\exists y\,\forall x\,[y \le x^2]$
-(3) $\forall y\,\exists x\,[x^2 - 2x = y]$
-(4) $\exists x\,\forall y\,[xy = y]$
-(5) $\forall x\,\exists y\,[xy = 1]$""",
+ก. $\forall x\,\exists y\,[x^2 \lt y \lt x^2 + 1]$
+ข. $\exists y\,\forall x\,[y \le x^2]$
+ค. $\forall y\,\exists x\,[x^2 - 2x = y]$
+ง. $\exists x\,\forall y\,[xy = y]$
+จ. $\forall x\,\exists y\,[xy = 1]$""",
         choices=[r"$1$", r"$2$", r"$3$", r"$4$", r"$5$"],
         answer=3,
-        sol=r"""<b>(1)</b> ทุก $x$ เลือก $y = x^2 + \tfrac12$ ได้ → จริง
-<b>(2)</b> เลือก $y = 0$ (หรือค่าลบ) ได้ $0 \le x^2$ ทุก $x$ → จริง
-<b>(3)</b> $x^2 - 2x = (x - 1)^2 - 1 \ge -1$ จึงเมื่อ $y = -2$ ไม่มี $x$ ที่ใช้ได้ → เท็จ
-<b>(4)</b> เลือก $x = 1$ ได้ $1 \cdot y = y$ ทุก $y$ → จริง
-<b>(5)</b> เมื่อ $x = 0$ ได้ $0 \cdot y = 0 \ne 1$ ทุก $y$ → เท็จ
+        sol=r"""<b>ก.</b> ทุก $x$ เลือก $y = x^2 + \tfrac12$ ได้ → จริง
+<b>ข.</b> เลือก $y = 0$ (หรือค่าลบ) ได้ $0 \le x^2$ ทุก $x$ → จริง
+<b>ค.</b> $x^2 - 2x = (x - 1)^2 - 1 \ge -1$ จึงเมื่อ $y = -2$ ไม่มี $x$ ที่ใช้ได้ → เท็จ
+<b>ง.</b> เลือก $x = 1$ ได้ $1 \cdot y = y$ ทุก $y$ → จริง
+<b>จ.</b> เมื่อ $x = 0$ ได้ $0 \cdot y = 0 \ne 1$ ทุก $y$ → เท็จ
 จริง 3 ข้อ
 
 ตอบ ข้อ 3""",
@@ -333,18 +333,18 @@ $$A \vee B \equiv (A \downarrow B) \downarrow (A \downarrow B) = \big((p \downar
         level=4,
         topic=r"สัจนิรันดร์ของ ก็ต่อเมื่อ",
         q=r"""ในรูปแบบประพจน์ต่อไปนี้ มีกี่รูปแบบที่เป็นสัจนิรันดร์
-(1) $(p \leftrightarrow q) \to (p \to q)$
-(2) $(p \to q) \to (p \leftrightarrow q)$
-(3) $(p \leftrightarrow q) \vee (p \leftrightarrow \sim q)$
-(4) $\big((p \leftrightarrow q) \wedge (q \leftrightarrow r)\big) \to (p \leftrightarrow r)$
-(5) $(p \leftrightarrow q) \to (p \vee q)$""",
+ก. $(p \leftrightarrow q) \to (p \to q)$
+ข. $(p \to q) \to (p \leftrightarrow q)$
+ค. $(p \leftrightarrow q) \vee (p \leftrightarrow \sim q)$
+ง. $\big((p \leftrightarrow q) \wedge (q \leftrightarrow r)\big) \to (p \leftrightarrow r)$
+จ. $(p \leftrightarrow q) \to (p \vee q)$""",
         choices=[r"$1$", r"$2$", r"$3$", r"$4$", r"$5$"],
         answer=3,
-        sol=r"""<b>(1)</b> $p \leftrightarrow q \equiv (p \to q) \wedge (q \to p)$ ซึ่งให้ $p \to q$ เสมอ → สัจนิรันดร์
-<b>(2)</b> ที่ $p \equiv F, q \equiv T$: $T \to F \equiv F$ → ไม่เป็น
-<b>(3)</b> $q$ กับ $\sim q$ ตัวหนึ่งต้องมีค่าเท่ากับ $p$ เสมอ จึงวงเล็บหนึ่งจริงเสมอ → สัจนิรันดร์
-<b>(4)</b> ถ้า $p, q$ ค่าเหมือนกัน และ $q, r$ ค่าเหมือนกัน แล้ว $p, r$ ค่าเหมือนกัน (สมบัติถ่ายทอด) → สัจนิรันดร์
-<b>(5)</b> ที่ $p \equiv F, q \equiv F$: $T \to F \equiv F$ → ไม่เป็น
+        sol=r"""<b>ก.</b> $p \leftrightarrow q \equiv (p \to q) \wedge (q \to p)$ ซึ่งให้ $p \to q$ เสมอ → สัจนิรันดร์
+<b>ข.</b> ที่ $p \equiv F, q \equiv T$: $T \to F \equiv F$ → ไม่เป็น
+<b>ค.</b> $q$ กับ $\sim q$ ตัวหนึ่งต้องมีค่าเท่ากับ $p$ เสมอ จึงวงเล็บหนึ่งจริงเสมอ → สัจนิรันดร์
+<b>ง.</b> ถ้า $p, q$ ค่าเหมือนกัน และ $q, r$ ค่าเหมือนกัน แล้ว $p, r$ ค่าเหมือนกัน (สมบัติถ่ายทอด) → สัจนิรันดร์
+<b>จ.</b> ที่ $p \equiv F, q \equiv F$: $T \to F \equiv F$ → ไม่เป็น
 รวม 3 รูปแบบ
 
 ตอบ ข้อ 3""",
