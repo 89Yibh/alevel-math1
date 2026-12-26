@@ -170,6 +170,7 @@
   }
 
   // ---------- หน้าวิชา ----------
+  const unfolded = new Set();
   function renderHome(subj) {
     const S = subOf(subj), chs = INDEX.chapters.filter(c => c.subj === subj);
     place(subj, null, [[S.name]], S.name);
@@ -182,17 +183,24 @@
     const rank = p => { const i = recent.indexOf(`${p.c.id}/${p.k}`); return i < 0 ? 999 : i; };
     pending.sort((a, b) => rank(a) - rank(b));
 
+    // มือถือ: กดชื่อบทแล้วกางชุด 1–4 ออกมา / จอใหญ่: ชุด 1–4 เป็นช่องอยู่ท้ายแถว
+    const fold = narrow();
     const cell = (c, k) => {
-      if (!c.sets.includes(k)) return '<td></td>';
-      const s = status(c.id, k); let cls = '', body = 'เริ่ม', say = 'ยังไม่ได้ทำ';
+      if (!c.sets.includes(k)) return '<span class="cell none"></span>';
+      const s = status(c.id, k); let cls = '', body = 'เริ่มทำ', say = 'ยังไม่ได้ทำ';
       if (s.open && s.n < 30) { cls = 'going'; body = `${s.n}/30`; say = `ทำค้างไว้ ${s.n} จาก 30 ข้อ`; }
-      else if (s.best != null) { cls = 'done'; body = s.best; say = `คะแนนดีสุด ${s.best} จาก 100`; }
-      else if (s.n >= 30) { cls = 'done'; body = 'ครบ'; say = 'ทำครบ 30 ข้อ'; }
-      return `<td class="${cls}"><a class="cell" href="#/${c.id}/${k}" aria-label="${esc(c.title)} ชุด ${k} ${say}">${body}</a></td>`;
+      else if (s.best != null) { cls = 'done'; body = `${s.best}<i> คะแนน</i>`; say = `คะแนนดีสุด ${s.best} จาก 100`; }
+      else if (s.n >= 30) { cls = 'done'; body = 'ครบ 30'; say = 'ทำครบ 30 ข้อ'; }
+      return `<a class="cell ${cls}" href="#/${c.id}/${k}" aria-label="${esc(c.title)} ชุด ${k} ${esc(lv[k - 1] || '')} ${say}"><b>ชุด ${k}</b><span class="lv">${esc(lv[k - 1] || '')}</span><span class="r">${body}</span></a>`;
+    };
+    const row = c => {
+      const ss = c.sets.map(k => status(c.id, k)), going = ss.some(s => s.open && s.n < 30), n = ss.filter(s => s.best != null || s.n >= 30).length;
+      const sum = going ? '<span class="tag c-blue">ทำค้างไว้</span>' : n ? `<span class="tag c-green">เสร็จ ${n}/${c.sets.length}</span>` : '';
+      const on = unfolded.has(c.id);
+      return `<li class="ch ${on ? 'open' : ''}"><a class="name" href="#/${c.id}" ${fold ? `role="button" data-fold="${c.id}" aria-expanded="${on}"` : ''}><span class="no">${chapterNo(c.id)}</span><span class="t">${esc(c.title)}</span>${sum}${icon('right')}</a><div class="sets">${[1, 2, 3, 4].map(k => cell(c, k)).join('')}</div></li>`;
     };
     const groups = {}; chs.forEach(c => (groups[c.strand] = groups[c.strand] || []).push(c));
-    const rows = Object.entries(groups).map(([g, list]) => `<tbody><tr><th class="grp" colspan="5" scope="rowgroup">${strandTag(subj, g)}</th></tr>` +
-      list.map(c => `<tr><th class="name" scope="row"><a href="#/${c.id}"><span class="no">${chapterNo(c.id)}</span><span>${esc(c.title)}</span></a></th>${[1, 2, 3, 4].map(k => cell(c, k)).join('')}</tr>`).join('') + '</tbody>').join('');
+    const list = Object.entries(groups).map(([g, l]) => `<h3 class="gh">${strandTag(subj, g)}</h3><ul class="db">${l.map(row).join('')}</ul>`).join('');
 
     app.innerHTML = `${cover(subj)}<div class="home">
       <div class="pic cv-${TINT[subj]}">${icon(subj)}</div>
@@ -205,9 +213,8 @@
       </dl>
       ${pending.length ? `<section class="resume"><h2 class="sec">ทำต่อจากที่ค้างไว้</h2>${pending.slice(0, 3).map(p => `<a href="#/${p.c.id}/${p.k}">${icon(subj)}<span class="nm">${esc(short(p.c.title))}</span><span class="st">ชุด ${p.k}</span><span class="tag c-blue num">${p.n}/30</span></a>`).join('')}</section>` : ''}
       <h2 class="sec">ทุกบท</h2>
-      <ul class="levels">${lv.map((n, i) => `<li><b>ชุด ${i + 1}</b>${esc(n)}</li>`).join('')}</ul>
-      <div class="db"><table><thead><tr><th scope="col">บท</th>${[1, 2, 3, 4].map(k => `<th scope="col"><b>ชุด ${k}</b><span>${esc(lv[k - 1] || '')}</span></th>`).join('')}</tr></thead>${rows}</table></div>
-      <p class="key"><span class="tag c-green">86</span>คะแนนดีสุดจาก 100 <span class="tag c-blue">12/30</span>ทำค้างไว้</p>
+      <div class="heads" aria-hidden="true"><span></span>${[1, 2, 3, 4].map(k => `<span><b>ชุด ${k}</b>${esc(lv[k - 1] || '')}</span>`).join('')}</div>
+      ${list}
       <section class="help"><h2 class="sec">วิธีใช้</h2>
         ${[['ฝึกทีละข้อกับจำลองสอบต่างกันอย่างไร', '<b>ฝึกทีละข้อ</b> เลือกคำตอบแล้วรู้ผลทันที เปิดเฉลยอ่านได้ทุกข้อ<br><b>จำลองสอบ</b> จับเวลาเทียบ 90 นาที ทำเสร็จแล้วกดส่งคำตอบจึงเห็นคะแนนและเฉลย'],
            ['คิดคะแนนอย่างไร', `ปรนัย 25 ข้อ ข้อละ 3 คะแนน และตอนที่ 2 อีก 5 ข้อ ข้อละ 5 คะแนน รวม 100 คะแนน<br>${bio ? 'ตอนที่ 2 เป็นข้อเลือกใช่หรือไม่ใช่ ถูก 3 ข้อย่อยได้เต็ม ถูก 2 ได้ครึ่ง นอกนั้นไม่ได้คะแนน เหมือนเกณฑ์สนามจริง' : 'ตอนที่ 2 ตอบเป็นตัวเลข ทศนิยมไม่เกิน 2 ตำแหน่ง'}`],
@@ -215,6 +222,10 @@
            ['หาข้อสอบจริงได้ที่ไหน', 'ข้อสอบจริงย้อนหลังพร้อมเฉลยดาวน์โหลดได้ที่ <a href="https://mytcas.com/answers" target="_blank" rel="noopener">mytcas.com/answers</a>']]
           .map(([q, a]) => `<details><summary>${icon('right')}${q}</summary><p>${a}</p></details>`).join('')}
       </section></div>`;
+    app.querySelectorAll('[data-fold]').forEach(b => {
+      b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); const id = b.dataset.fold, on = !unfolded.has(id); on ? unfolded.add(id) : unfolded.delete(id); b.parentElement.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
+      b.onkeydown = ev => { if (ev.key === ' ') { ev.preventDefault(); b.click(); } };
+    });
   }
 
   // ---------- หน้าชุดข้อสอบ ----------
@@ -490,7 +501,7 @@
     });
     document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { viaLink = a.hash !== location.hash; if (!viaLink) { drawer(false, false); scrollTo(0, 0); } } });
     addEventListener('scroll', () => { if (slug() === nowAt) scrolls[nowAt] = scrollY; }, { passive: true });
-    matchMedia('(max-width:860px)').addEventListener('change', () => { if (!narrow()) drawer(false, false); });
+    matchMedia('(max-width:860px)').addEventListener('change', () => { if (!narrow()) drawer(false, false); if (!here.cid) renderHome(here.subj); });
     addEventListener('hashchange', route);
     route();
   }
