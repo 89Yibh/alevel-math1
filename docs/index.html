@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>แนวข้อสอบ A-Level คณิต ฟิสิกส์ เคมี ชีวะ แยกบท</title>
 <meta name="description" content="แนวข้อสอบ A-Level คณิต 1 ฟิสิกส์ เคมี ชีววิทยา แยกบท ชุดละ 30 ข้อ เรียงง่ายไปยาก พร้อมเฉลยละเอียด">
-<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2337352f'/%3E%3Ctext x='16' y='24' font-size='22' font-family='serif' fill='%23fff' text-anchor='middle'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Noto+Sans+Thai:wght@400..700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -17,22 +18,40 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <a href="#" class="logo" aria-label="หน้าแรก">∫</a>
-    <div>
-      <div class="title">คลังแนวข้อสอบ A-Level</div>
-      <div class="sub">แยกบท · เรียงง่ายไปยาก · เฉลยละเอียด</div>
-    </div>
+<button class="skip" id="skip">ข้ามไปเนื้อหา</button>
+
+<aside class="side" id="side" aria-label="สารบัญ">
+  <div class="side-top">
+    <a href="#" class="brand"><span class="logo" aria-hidden="true">∫</span>คลังแนวข้อสอบ A-Level</a>
+    <button class="icon-btn only-narrow" id="sideClose" aria-label="ปิดสารบัญ"></button>
   </div>
-  <nav class="subjects" id="subjects" aria-label="วิชา"></nav>
-  <nav class="tabs" id="tabs" aria-label="บทเรียน"></nav>
-</header>
-<main id="app" aria-live="polite">
-  <div class="loading">กำลังโหลด…</div>
-</main>
-<footer class="foot">
-  โจทย์ทุกข้อแต่งขึ้นใหม่ตามแนวข้อสอบจริง (ไม่ใช่ข้อสอบจริง) · ถ้าเจอข้อที่เฉลยผิด จดเลขบท/ชุด/ข้อไว้แจ้งแก้ได้
-</footer>
+  <button class="side-row side-search" data-find><span class="ic"></span>ค้นหาบท<kbd id="findKey">Ctrl K</kbd></button>
+  <nav class="tree" id="tree" aria-label="วิชาและบท"></nav>
+  <a class="side-row side-ext" href="https://mytcas.com/answers" target="_blank" rel="noopener"><span class="ic"></span>ข้อสอบจริงย้อนหลัง (myTCAS)</a>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="page" id="page">
+  <header class="topbar">
+    <button class="icon-btn only-narrow" id="sideOpen" aria-label="เปิดสารบัญ" aria-controls="side" aria-expanded="false"></button>
+    <nav class="crumbs" id="crumbs" aria-label="ตำแหน่งในเว็บ"></nav>
+    <button class="icon-btn only-narrow" data-find aria-label="ค้นหาบท" id="findIcon"></button>
+  </header>
+  <main id="app" tabindex="-1">
+    <div class="loading">กำลังโหลด…</div>
+  </main>
+  <footer class="foot">โจทย์ทุกข้อแต่งขึ้นใหม่ตามแนวข้อสอบจริง (ไม่ใช่ข้อสอบจริง) ถ้าเจอข้อที่เฉลยผิด จดเลขบท ชุด และข้อไว้แจ้งแก้ได้</footer>
+</div>
+
+<dialog class="finder" id="finder" aria-label="ค้นหาบท">
+  <div class="finder-in"><span class="ic"></span><input id="findInput" type="text" placeholder="พิมพ์ชื่อบทหรือวิชา" aria-label="ค้นหาบท" role="combobox" aria-expanded="true" aria-controls="findList" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go"></div>
+  <div class="finder-list" id="findList" role="listbox" aria-label="ผลการค้นหา"></div>
+</dialog>
+
+<dialog class="sheet" id="sheet" aria-label="เลือกข้อ">
+  <div class="sheet-head"><b>เลือกข้อ</b><button class="icon-btn" id="sheetClose" aria-label="ปิด"></button></div>
+  <div data-nav></div>
+</dialog>
+<div class="sr" id="live" aria-live="polite"></div>
 </body>
 </html>

@@ -10,7 +10,12 @@ from chapters import CHAPTERS, RESHUFFLED, SUBJECTS, set_name
 OUT = os.path.join(ROOT, "docs", "data")
 os.makedirs(OUT, exist_ok=True)
 
-index = {"subjects": [{"id": a, "name": b, "full": c} for a, b, c in SUBJECTS], "chapters": []}
+# ชื่อระดับของแต่ละชุด (หัวตารางในหน้าวิชา)
+def level_names(subj):
+    cid = next(c[0] for c in CHAPTERS if c[3] == subj)
+    return [set_name(cid, k).split(" · ")[1] for k in range(1, 5)]
+
+index = {"subjects": [{"id": a, "name": b, "full": c, "levels": level_names(a)} for a, b, c in SUBJECTS], "chapters": []}
 total = 0
 for cid, title, strand, subj in CHAPTERS:
     sets = []
