@@ -13,8 +13,7 @@
   --t-purple:#e9dff0; --t-purple-i:#4b2a63;
   --t-pink:#f7dfe8; --t-pink-i:#6a2340;
   --pop:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.08),0 9px 24px rgba(15,15,15,.16);
-  --ui:"Inter","Noto Sans Thai",system-ui,sans-serif;
-  --read:"Inter","Noto Sans Thai Looped","Noto Sans Thai",system-ui,sans-serif;
+  --ui:"IBM Plex Sans Thai Looped","Noto Sans Thai Looped",system-ui,sans-serif;
   --side-w:256px; --top-h:48px;
 }
 @media (prefers-color-scheme:dark){
@@ -129,19 +128,25 @@ main{flex:1;width:100%}
 .resume .st{color:var(--muted);font-size:14px;white-space:nowrap}
 .resume .tag{margin-left:auto;flex:none}
 
-.db{width:100%;border-collapse:collapse;font-size:15px}
-.db thead th{position:sticky;top:var(--top-h);z-index:2;background:var(--bg);font-weight:400;font-size:14px;color:var(--muted);text-align:left;padding:8px;box-shadow:inset 0 -1px var(--line)}
-.db thead th b{display:block;font-weight:500;color:var(--ink)}
-.db th.grp{text-align:left;padding:22px 0 6px;font-weight:400}
-.db th.grp span:last-child{color:var(--muted);font-size:14px;margin-left:8px}
-.db td{padding:0;border-bottom:1px solid var(--line);height:46px}
-.db td.name a{display:flex;gap:10px;align-items:baseline;padding:9px 8px;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.5}
-.db td.name .no{color:var(--muted);font-weight:400;width:1.4em;text-align:right;flex:none;font-variant-numeric:tabular-nums}
-.db td.name a:hover .nm{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
-.db td.s{width:112px}
-.cell{display:flex;align-items:center;min-height:45px;padding:0 8px;color:var(--muted);text-decoration:none;font-size:14px;font-variant-numeric:tabular-nums}
-.cell:hover{background:var(--hover);color:var(--accent)}
-.cell .k{display:none}
+.db{border:1px solid var(--line-strong);border-radius:8px;overflow:clip}
+.db table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.db th,.db td{position:relative;padding:0;font-weight:400;border:solid var(--line);border-width:0 0 1px 1px}
+.db tr>:first-child{border-left:0} .db tbody:last-child tr:last-child>*{border-bottom:0}
+.db thead th{position:sticky;top:var(--top-h);z-index:2;width:128px;padding:8px 4px;background:var(--soft);font-size:14px;line-height:1.5;color:var(--muted)}
+.db thead th:first-child{width:auto;text-align:left;padding-left:14px;font-weight:500;color:var(--ink)}
+.db thead b{display:block;font-weight:500;color:var(--ink)}
+.db .grp{text-align:left;padding:7px 12px;background:var(--soft)}
+.db .name{text-align:left}
+.db .name a{display:flex;gap:10px;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.55}
+.db .name a:hover{background:var(--hover)}
+.db .no{flex:none;width:1.4em;text-align:right;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.cell{display:grid;place-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-variant-numeric:tabular-nums}
+.cell::after{content:"";position:absolute;inset:0} /* กดได้เต็มช่อง */
+.cell:hover{color:var(--accent)} .cell:hover::after{background:var(--hover)}
+.cell:focus-visible{outline:0} .cell:focus-visible::after{outline:2px solid var(--accent);outline-offset:-2px}
+.db .done{background:var(--t-green)} .db .done .cell{color:var(--t-green-i);font-weight:600}
+.db .going{background:var(--t-blue)} .db .going .cell{color:var(--t-blue-i);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:12px 0 0;font-size:14px;color:var(--muted)} .key .tag+.tag,.key .tag:nth-of-type(2){margin-left:10px}
 .levels{display:none}
 
 .help{margin-top:48px}
@@ -180,7 +185,7 @@ main{flex:1;width:100%}
 .qn{font-size:20px;line-height:1.5;font-variant-numeric:tabular-nums}
 .q.right .qn{color:var(--good)} .q.wrong .qn{color:var(--bad)}
 .qmeta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--muted);font-size:14px;min-height:30px;margin-bottom:6px}
-.qtext,.choices,.sol,.tft{font-family:var(--read);font-size:16.5px;line-height:1.8}
+.qtext,.choices,.sol,.tft{font-family:var(--ui);font-size:16.5px;line-height:1.8}
 .qtext,.choice,.tft,.sol{position:relative} /* กันส่วนซ่อนของ KaTeX ดันหน้าให้กว้างเกินจอ */
 .qtext{overflow-x:auto;overflow-y:hidden}
 .para+.para{margin-top:8px}
@@ -306,19 +311,12 @@ dialog::backdrop{background:rgba(15,15,15,.45)}
   .props{grid-template-columns:72px 1fr;margin-bottom:28px} .props .meter{display:none}
   .foot{padding-left:18px;padding-right:18px}
 
-  .db,.db tbody,.db tr,.db td,.db th.grp{display:block}
-  .db thead{display:none}
-  .levels{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:2px 22px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted)} .levels b{font-weight:500;color:var(--ink);margin-right:6px}
-  .db tr.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
-  .db td{border:0;height:auto} .db td.name{grid-column:1/-1} .db td.s{width:auto} .db td.none{display:none}
-  .db td.name a{padding:6px 0;gap:8px;font-size:16px} .db td.name .no{width:auto}
-  .cell{flex-direction:column;justify-content:center;gap:1px;min-height:54px;padding:4px 2px;border-radius:6px;background:var(--hover);line-height:1.4;color:var(--ink)}
-  .cell .k{display:block;color:var(--muted)}
-  .cell .tag{background:none;padding:0;font-weight:600}
-  .cell.done{background:var(--t-green)} .cell.done *{color:var(--t-green-i)}
-  .cell.going{background:var(--t-blue)} .cell.going *{color:var(--t-blue-i)}
+  .levels{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:2px 22px;margin:0 0 12px;padding:0;list-style:none;font-size:14px;color:var(--muted)} .levels b{font-weight:500;color:var(--ink);margin-right:6px}
 
-  .exam{padding-top:6px}
+  .db{margin:0 -8px} .db thead th{width:52px;padding:8px 0} .db thead th:first-child{padding-left:11px} .db thead span{display:none}
+  .db .grp{padding:6px 10px} .db .name a{gap:7px;padding:10px 6px} .cell{font-size:14px}
+
+  .exam{padding-top:12px}
   .ex-head h1{font-size:26px;letter-spacing:-.2px}
   .views{margin:14px -18px 0;padding:0 10px}
   .seg button,.tools .btn{min-height:40px}

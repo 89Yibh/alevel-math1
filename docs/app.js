@@ -183,16 +183,16 @@
     pending.sort((a, b) => rank(a) - rank(b));
 
     const cell = (c, k) => {
-      if (!c.sets.includes(k)) return '<td class="s none"></td>';
+      if (!c.sets.includes(k)) return '<td></td>';
       const s = status(c.id, k); let cls = '', body = 'เริ่ม', say = 'ยังไม่ได้ทำ';
-      if (s.open && s.n < 30) { cls = 'going'; body = `<span class="tag c-blue">${s.n}/30</span>`; say = `ทำค้างไว้ ${s.n} จาก 30 ข้อ`; }
-      else if (s.best != null) { cls = 'done'; body = `<span class="tag c-green">${s.best} คะแนน</span>`; say = `คะแนนดีสุด ${s.best} จาก 100`; }
-      else if (s.n >= 30) { cls = 'done'; body = '<span class="tag c-green">ครบ 30</span>'; say = 'ทำครบ 30 ข้อ'; }
-      return `<td class="s"><a class="cell ${cls}" href="#/${c.id}/${k}" aria-label="${esc(c.title)} ชุด ${k} ${say}"><span class="k">ชุด ${k}</span>${body}</a></td>`;
+      if (s.open && s.n < 30) { cls = 'going'; body = `${s.n}/30`; say = `ทำค้างไว้ ${s.n} จาก 30 ข้อ`; }
+      else if (s.best != null) { cls = 'done'; body = s.best; say = `คะแนนดีสุด ${s.best} จาก 100`; }
+      else if (s.n >= 30) { cls = 'done'; body = 'ครบ'; say = 'ทำครบ 30 ข้อ'; }
+      return `<td class="${cls}"><a class="cell" href="#/${c.id}/${k}" aria-label="${esc(c.title)} ชุด ${k} ${say}">${body}</a></td>`;
     };
     const groups = {}; chs.forEach(c => (groups[c.strand] = groups[c.strand] || []).push(c));
-    const rows = Object.entries(groups).map(([g, list]) => `<tbody><tr><th class="grp" colspan="5" scope="rowgroup">${strandTag(subj, g)}<span>${list.length} บท</span></th></tr>` +
-      list.map(c => `<tr class="ch"><td class="name"><a href="#/${c.id}"><span class="no">${chapterNo(c.id)}</span><span class="nm">${esc(c.title)}</span></a></td>${[1, 2, 3, 4].map(k => cell(c, k)).join('')}</tr>`).join('') + '</tbody>').join('');
+    const rows = Object.entries(groups).map(([g, list]) => `<tbody><tr><th class="grp" colspan="5" scope="rowgroup">${strandTag(subj, g)}</th></tr>` +
+      list.map(c => `<tr><th class="name" scope="row"><a href="#/${c.id}"><span class="no">${chapterNo(c.id)}</span><span>${esc(c.title)}</span></a></th>${[1, 2, 3, 4].map(k => cell(c, k)).join('')}</tr>`).join('') + '</tbody>').join('');
 
     app.innerHTML = `${cover(subj)}<div class="home">
       <div class="pic cv-${TINT[subj]}">${icon(subj)}</div>
@@ -206,7 +206,8 @@
       ${pending.length ? `<section class="resume"><h2 class="sec">ทำต่อจากที่ค้างไว้</h2>${pending.slice(0, 3).map(p => `<a href="#/${p.c.id}/${p.k}">${icon(subj)}<span class="nm">${esc(short(p.c.title))}</span><span class="st">ชุด ${p.k}</span><span class="tag c-blue num">${p.n}/30</span></a>`).join('')}</section>` : ''}
       <h2 class="sec">ทุกบท</h2>
       <ul class="levels">${lv.map((n, i) => `<li><b>ชุด ${i + 1}</b>${esc(n)}</li>`).join('')}</ul>
-      <table class="db"><thead><tr><th scope="col"><b>บท</b>&nbsp;</th>${[1, 2, 3, 4].map(k => `<th scope="col"><b>ชุด ${k}</b>${esc(lv[k - 1] || '')}</th>`).join('')}</tr></thead>${rows}</table>
+      <div class="db"><table><thead><tr><th scope="col">บท</th>${[1, 2, 3, 4].map(k => `<th scope="col"><b>ชุด ${k}</b><span>${esc(lv[k - 1] || '')}</span></th>`).join('')}</tr></thead>${rows}</table></div>
+      <p class="key"><span class="tag c-green">86</span>คะแนนดีสุดจาก 100 <span class="tag c-blue">12/30</span>ทำค้างไว้</p>
       <section class="help"><h2 class="sec">วิธีใช้</h2>
         ${[['ฝึกทีละข้อกับจำลองสอบต่างกันอย่างไร', '<b>ฝึกทีละข้อ</b> เลือกคำตอบแล้วรู้ผลทันที เปิดเฉลยอ่านได้ทุกข้อ<br><b>จำลองสอบ</b> จับเวลาเทียบ 90 นาที ทำเสร็จแล้วกดส่งคำตอบจึงเห็นคะแนนและเฉลย'],
            ['คิดคะแนนอย่างไร', `ปรนัย 25 ข้อ ข้อละ 3 คะแนน และตอนที่ 2 อีก 5 ข้อ ข้อละ 5 คะแนน รวม 100 คะแนน<br>${bio ? 'ตอนที่ 2 เป็นข้อเลือกใช่หรือไม่ใช่ ถูก 3 ข้อย่อยได้เต็ม ถูก 2 ได้ครึ่ง นอกนั้นไม่ได้คะแนน เหมือนเกณฑ์สนามจริง' : 'ตอนที่ 2 ตอบเป็นตัวเลข ทศนิยมไม่เกิน 2 ตำแหน่ง'}`],
@@ -245,7 +246,7 @@
       <aside class="rail" data-nav aria-label="เลือกข้อ"></aside></div>
       <div class="dock" id="dock"></div>`;
     page.classList.add('has-dock');
-    const v = app.querySelector('.view.on'), vs = v.parentElement; vs.scrollLeft = v.offsetLeft - vs.offsetLeft - 60;
+    const v = app.querySelector('.view.on'), vs = v.parentElement; vs.scrollLeft = v.offsetLeft - vs.offsetLeft - 130;
     renderSet(cid, set);
   }
 
