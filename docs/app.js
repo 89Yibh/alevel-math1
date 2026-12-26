@@ -215,7 +215,7 @@
       <h2 class="sec">ทุกบท</h2>
       <div class="heads" aria-hidden="true"><span></span>${[1, 2, 3, 4].map(k => `<span><b>ชุด ${k}</b>${esc(lv[k - 1] || '')}</span>`).join('')}</div>
       ${list}
-      <section class="help"><h2 class="sec">วิธีใช้</h2>
+      <section class="help" aria-label="คำถามเกี่ยวกับข้อสอบ">
         ${[['คิดคะแนนอย่างไร', `ปรนัย 25 ข้อ ข้อละ 3 คะแนน และตอนที่ 2 อีก 5 ข้อ ข้อละ 5 คะแนน รวม 100 คะแนน<br>${bio ? 'ตอนที่ 2 เป็นข้อเลือกใช่หรือไม่ใช่ ถูก 3 ข้อย่อยได้เต็ม ถูก 2 ได้ครึ่ง นอกนั้นไม่ได้คะแนน เหมือนเกณฑ์สนามจริง' : 'ตอนที่ 2 ตอบเป็นตัวเลข ทศนิยมไม่เกิน 2 ตำแหน่ง'}`],
            ['หาข้อสอบจริงได้ที่ไหน', 'ข้อสอบจริงย้อนหลังพร้อมเฉลยดาวน์โหลดได้ที่ <a href="https://mytcas.com/answers" target="_blank" rel="noopener">mytcas.com/answers</a>']]
           .map(([q, a]) => `<details><summary>${icon('right')}${q}</summary><p>${a}</p></details>`).join('')}
